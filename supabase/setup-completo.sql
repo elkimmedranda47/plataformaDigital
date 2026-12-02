@@ -1,5 +1,5 @@
 -- =====================================================================
--- Talento Tech Valle — esquema inicial (MVP)
+-- Valmar Editorial — esquema inicial (MVP)
 -- Ejecutar: supabase db push  /  psql -f 0001_initial_schema.sql
 -- =====================================================================
 
@@ -366,7 +366,7 @@ values
 on conflict (id) do nothing;
 
 -- =====================================================================
--- Talento Tech Valle — migración 0002
+-- Valmar Editorial — migración 0002
 -- Perfiles automáticos, vista Top 10 enriquecida y publicación inicial
 -- =====================================================================
 

@@ -1,4 +1,4 @@
-# Talento Tech Valle — Next.js 14 (App Router)
+# Valmar Editorial — Next.js 14 (App Router)
 
 Migración de `base_editorial_v4.html` (HTML + Tailwind CDN + JS vainilla) a Next.js 14 con TypeScript.
 

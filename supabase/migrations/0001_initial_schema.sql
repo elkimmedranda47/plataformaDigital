@@ -1,5 +1,5 @@
 -- =====================================================================
--- Talento Tech Valle — esquema inicial (MVP)
+-- Valmar Editorial — esquema inicial (MVP)
 -- Ejecutar: supabase db push  /  psql -f 0001_initial_schema.sql
 -- =====================================================================
 

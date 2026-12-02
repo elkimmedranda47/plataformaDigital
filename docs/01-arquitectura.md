@@ -1,6 +1,6 @@
-# Arquitectura — Talento Tech Valle (Revista Tech)
+# Arquitectura — Valmar Editorial (Revista Tech)
 
-> **Nombre recomendado:** conserva **Talento Tech Valle** como marca paraguas (ya existe en el repo) y usa **Revista Tech Valle** como marca editorial. Alternativas: *Brújula Tech* (énfasis en orientación laboral) o *Nodo Tech* (énfasis en comunidad). Se descarta "Revista Tech" a secas por ser genérico y difícil de posicionar.
+> **Nombre recomendado:** conserva **Valmar Editorial** como marca paraguas (ya existe en el repo) y usa **Valmar Editorial** como marca editorial. Alternativas: *Brújula Tech* (énfasis en orientación laboral) o *Nodo Tech* (énfasis en comunidad). Se descarta "Revista Tech" a secas por ser genérico y difícil de posicionar.
 
 ## 1. Principios de diseño
 

@@ -1,8 +1,8 @@
-# Informe de implementación — Talento Tech Valle (Revista Tech Valle)
+# Informe de implementación — Valmar Editorial (Valmar Editorial)
 
 | Campo | Valor |
 |---|---|
-| Proyecto | Talento Tech Valle — plataforma web con arquitectura MCP |
+| Proyecto | Valmar Editorial — plataforma web con arquitectura MCP |
 | Fecha | 22 de noviembre de 2026 |
 | Versión | Informe v1.0 (MVP arquitectónico) |
 | Estado general | **Implementado y verificado en local**; pendiente de despliegue y de la UI del Top 10 |
@@ -20,7 +20,7 @@ Se transformó el prototipo estático existente en una **base de código de prod
 
 El cambio arquitectónico más importante es que **el MCP no persiste datos**: recibe contenido (o una signed URL), devuelve un objeto validado y el BFF decide qué guardar. Esto permite escalar los MCP horizontalmente, cambiar el proveedor de IA sin migrar datos y sustituir un agente por otro modificando solo una variable de entorno.
 
-**Nombre recomendado:** *Talento Tech Valle* como marca paraguas y *Revista Tech Valle* como marca editorial. Se descarta "Revista Tech" por ser genérico.
+**Nombre recomendado:** *Valmar Editorial* como marca paraguas y *Valmar Editorial* como marca editorial. Se descarta "Revista Tech" por ser genérico.
 
 ---
 

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arranque local — Valmar Editorial</title>
+<style>
+  :root {
+    --black: #000;
+    --ink: #1a1a1a;
+    --muted: #757575;
+    --blue: #057dbc;
+    --line: #d6d6d6;
+    --paper: #fff;
+    --soft: #f5f5f5;
+    --gold: #8a5a00;
+    --red: #b91c1c;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+  header.masthead { background: var(--black); color: #fff; padding: 28px 0 24px; margin-bottom: 28px; }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker { color: #9a9a9a; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--black); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 9px 0; }
+  .lead { color: #d6d6d6; max-width: 820px; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { border: 1px solid #444; color: #ddd; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding: 4px 9px; }
+  nav.toc { border: 2px solid var(--black); padding: 16px 18px; margin-bottom: 20px; background: var(--soft); }
+  nav.toc strong { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 14px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 22px 24px; margin-bottom: 18px; background: var(--paper); }
+  section:target { border-color: var(--blue); border-top-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: var(--soft); border: 1px solid var(--line); padding: 1px 5px; word-break: break-word; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; overflow-x: auto; font-size: 11px; line-height: 1.55; }
+  pre code { background: none; border: 0; padding: 0; }
+  .ok, .warn, .danger, .info { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .ok { color: var(--green); border-color: #86efac; background: #f0fdf4; }
+  .warn { color: var(--gold); border-color: #fcd34d; background: #fffbeb; }
+  .danger { color: var(--red); border-color: #fca5a5; background: #fef2f2; }
+  .info { color: var(--blue); border-color: #7dd3fc; background: #f0f9ff; }
+  .note { border-left: 4px solid var(--blue); background: #f0f9ff; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .caution { border-left: 4px solid var(--gold); background: #fffbeb; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .success { border-left: 4px solid var(--green); background: #f0fdf4; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  ol.steps { counter-reset: paso; list-style: none; padding: 0; }
+  ol.steps li { counter-increment: paso; position: relative; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--line); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before { content: counter(paso); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; background: var(--black); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); padding: 14px; }
+  .card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 12px; }
+  footer { border-top: 3px solid var(--black); margin-top: 32px; padding-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 760px) {
+    h1 { font-size: 28px; }
+    .wrap { padding: 0 14px 48px; }
+    section { padding: 18px 14px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { font-size: 10px; }
+    header.masthead { background: #fff; color: #000; border-bottom: 3px solid #000; }
+    .kicker, .lead, footer { color: #444; }
+    section, nav.toc { border-color: #999; }
+    nav.toc { display: none; }
+    pre { background: #f5f5f5; white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Guía operativa</div>
+    <h1>Arranque local en secuencia</h1>
+    <p class="lead">Procedimiento para levantar la plataforma completa en local: Next.js en el puerto 3000, MCP de curación en el 3001 y MCP de diagnóstico en el 3002, con Supabase y Gemini configurados desde <code>.env.local</code>.</p>
+    <div class="meta">
+      <span>Fecha: 27 nov 2026</span>
+      <span>Versión: 1.0</span>
+      <span>Repo: talento-tech-valle</span>
+      <span>Estado: funcional en local</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#requisitos">1. Requisitos</a>
+    <a href="#instalacion">2. Instalación</a>
+    <a href="#terminales">3. Arranque en terminales</a>
+    <a href="#verificacion">4. Verificación</a>
+    <a href="#uso">5. Uso</a>
+    <a href="#incidencias">6. Incidencias comunes</a>
+    <a href="#resumen">7. Resumen rápido</a>
+  </nav>
+
+  <section id="requisitos">
+    <h2>1. Requisitos</h2>
+    <div class="grid">
+      <div class="card"><strong>Node y npm</strong><p>Node 20 o superior con npm disponible en <code>PATH</code>.</p></div>
+      <div class="card"><strong>Supabase</strong><p>Proyecto configurado con las migraciones <code>0001_initial_schema.sql</code> y <code>0002_auth_publicacion.sql</code> aplicadas.</p></div>
+      <div class="card"><strong>Variables de entorno</strong><p>Archivo <code>.env.local</code> con Supabase, Storage, <code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code> y modelos Gemini.</p></div>
+      <div class="card"><strong>Cuenta editorial</strong><p>Usuario con rol <code>editor</code> o <code>admin</code> en <code>public.usuarios</code> para usar <code>/editor</code>.</p></div>
+    </div>
+    <div class="note">Si <code>.env.local</code> ya existe y tiene valores válidos, no lo reemplaces. El comando del siguiente apartado solo lo crea cuando no existe.</div>
+  </section>
+
+  <section id="instalacion">
+    <h2>2. Instalación</h2>
+    <p>Ejecuta estos comandos desde la raíz del repositorio y en este orden:</p>
+    <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+
+[ -f .env.local ] || cp .env.example .env.local
+
+npm install
+npm --prefix mcp/shared install
+npm --prefix mcp/curation install
+npm --prefix mcp/diagnostic install
+
+npm run lint &amp;&amp; npx tsc --noEmit</code></pre>
+    <table>
+      <thead><tr><th>Paso</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm install</code></td><td>Instala dependencias de Next.js.</td></tr>
+        <tr><td><code>npm --prefix mcp/shared install</code></td><td>Instala dependencias compartidas por los MCP.</td></tr>
+        <tr><td><code>npm --prefix mcp/curation install</code></td><td>Instala extracción de documentos y curación editorial.</td></tr>
+        <tr><td><code>npm --prefix mcp/diagnostic install</code></td><td>Instala análisis de empleabilidad con IA.</td></tr>
+        <tr><td><code>npm run lint &amp;&amp; npx tsc --noEmit</code></td><td>Verifica lint y tipos antes de arrancar.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="terminales">
+    <h2>3. Arranque en terminales</h2>
+    <p>Se necesitan tres terminales. Cada bloque se ejecuta completo en su propia terminal. Los MCP requieren exportar <code>.env.local</code> porque no leen automáticamente el archivo de la raíz.</p>
+
+    <h3>Terminal 1 · MCP de curación, puerto 3001</h3>
+    <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+set -a
+source .env.local
+set +a
+npm --prefix mcp/curation run dev</code></pre>
+
+    <h3>Terminal 2 · MCP de diagnóstico, puerto 3002</h3>
+    <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+set -a
+source .env.local
+set +a
+npm --prefix mcp/diagnostic run dev</code></pre>
+
+    <h3>Terminal 3 · Next.js, puerto 3000</h3>
+    <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+npm run dev</code></pre>
+
+    <table>
+      <thead><tr><th>Servicio</th><th>Puerto</th><th>Endpoint</th></tr></thead>
+      <tbody>
+        <tr><td>Next.js</td><td>3000</td><td><code>http://localhost:3000</code></td></tr>
+        <tr><td>MCP curación</td><td>3001</td><td><code>http://localhost:3001/mcp</code></td></tr>
+        <tr><td>MCP diagnóstico</td><td>3002</td><td><code>http://localhost:3002/mcp</code></td></tr>
+      </tbody>
+    </table>
+    <div class="caution"><span class="warn">Importante</span> No ejecutes <code>npm run build</code> mientras <code>npm run dev</code> esté activo: ambos usan la carpeta <code>.next</code> y pueden dejar la app sin estilos.</div>
+  </section>
+
+  <section id="verificacion">
+    <h2>4. Verificación</h2>
+    <p>Con los tres servicios arrancados, ejecuta en una terminal nueva:</p>
+    <pre><code>curl -fsS http://localhost:3001/healthz
+curl -fsS http://localhost:3002/healthz
+curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:3000/revista
+curl -s http://localhost:3000/api/revista/articulos | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);console.log(j.articulos.map(a=>({titulo:a.titulo,caracteres:a.contenidoMd?.length,paginas:a.contenidoMd?.split('[[PAGINA]]').length})))})"</code></pre>
+    <table>
+      <thead><tr><th>Comando</th><th>Resultado esperado</th></tr></thead>
+      <tbody>
+        <tr><td><code>curl -fsS http://localhost:3001/healthz</code></td><td><code>{"ok":true,"server":"mcp-curacion"}</code></td></tr>
+        <tr><td><code>curl -fsS http://localhost:3002/healthz</code></td><td><code>{"ok":true,"server":"mcp-diagnostico"}</code></td></tr>
+        <tr><td><code>curl ... http://localhost:3000/revista</code></td><td><code>200</code></td></tr>
+        <tr><td><code>curl ... /api/revista/articulos</code></td><td>Un artículo publicado con 39.765 caracteres y 16 páginas.</td></tr>
+      </tbody>
+    </table>
+    <div class="success"><span class="ok">Versión activa correcta</span> La publicación vigente usa la versión de curación <code>94b243b0-1ba9-46a8-a4cc-66f5550ad620</code>, prompt <code>curacion-v1.3-contenido-completo</code>, con el contenido completo del ODT.</div>
+  </section>
+
+  <section id="uso">
+    <h2>5. Uso</h2>
+    <table>
+      <thead><tr><th>Ruta</th><th>Qué permite</th></tr></thead>
+      <tbody>
+        <tr><td><code>/revista</code></td><td>Ver la revista publicada de 16 páginas.</td></tr>
+        <tr><td><code>/editor</code></td><td>Subir documentos, revisar curaciones, editar y aprobar versiones, publicar en la revista.</td></tr>
+        <tr><td><code>/diagnostico</code></td><td>Enviar perfil, GitHub y captura opcional al MCP de diagnóstico.</td></tr>
+      </tbody>
+    </table>
+    <p>Si venías de una sesión anterior, recarga con <code>Ctrl + F5</code> para descartar caché del navegador antes de revisar el visor.</p>
+  </section>
+
+  <section id="incidencias">
+    <h2>6. Incidencias comunes</h2>
+    <table>
+      <thead><tr><th>Síntoma</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>La página sale sin estilos</td><td>Detén <code>npm run dev</code>, ejecuta <code>rm -rf .next</code> y vuelve a <code>npm run dev</code>.</td></tr>
+        <tr><td><code>/healthz</code> falla en 3001 o 3002</td><td>Repite <code>set -a; source .env.local; set +a</code> en esa terminal y reinicia el MCP.</td></tr>
+        <tr><td>El visor muestra texto muy corto o páginas vacías</td><td>Verifica <code>/api/revista/articulos</code>: debe mostrar 39.765 caracteres y 16 páginas. Si no, publica la versión <code>v1.3</code> desde <code>/editor</code>.</td></tr>
+        <tr><td>El diagnóstico devuelve error de API key</td><td>Confirma que <code>OPENAI_API_KEY</code> y <code>OPENAI_BASE_URL</code> estén en <code>.env.local</code> y que las terminales de los MCP cargaron el archivo.</td></tr>
+        <tr><td>Necesitas ejecutar build</td><td>Detén el dev server. Si Google Fonts bloquea la red, usa <code>NEXT_FONT_GOOGLE_MOCKED_RESPONSES=/tmp/opencode/font-mocks.js npm run build</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="resumen">
+    <h2>7. Resumen rápido</h2>
+    <p>Secuencia mínima copiable, con tres terminales:</p>
+    <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+[ -f .env.local ] || cp .env.example .env.local
+npm install
+npm --prefix mcp/shared install
+npm --prefix mcp/curation install
+npm --prefix mcp/diagnostic install
+npm run lint &amp;&amp; npx tsc --noEmit
+
+# Terminal 1
+set -a; source .env.local; set +a; npm --prefix mcp/curation run dev
+
+# Terminal 2
+set -a; source .env.local; set +a; npm --prefix mcp/diagnostic run dev
+
+# Terminal 3
+npm run dev</code></pre>
+    <p>Después verifica <code>http://localhost:3001/healthz</code>, <code>http://localhost:3002/healthz</code>, <code>http://localhost:3000/revista</code> y <code>http://localhost:3000/api/revista/articulos</code>.</p>
+  </section>
+
+  <footer>Valmar Editorial · Arranque local · Documento generado para reproducción del entorno de desarrollo</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Informe técnico — Curación, Diagnóstico y Arquitectura · Valmar Editorial</title>
+<style>
+  :root{--black:#000;--ink:#1a1a1a;--muted:#757575;--blue:#057dbc;--line:#d6d6d6;--paper:#fff;--soft:#f5f5f5;--gold:#8a5a00;--red:#b91c1c;--green:#166534}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+  header.masthead{background:var(--black);color:#fff;padding:28px 0 24px;margin-bottom:28px}
+  header.masthead .wrap{padding-bottom:0}
+  .kicker{color:#9a9a9a;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.02em}
+  h2{font-size:20px;margin:40px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--black)}
+  h3{font-size:15px;margin:24px 0 8px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+  h4{font-size:12px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:#333}
+  p{margin:9px 0} .lead{color:#d6d6d6;max-width:920px;font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.meta span{border:1px solid #444;color:#ddd;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:4px 9px}
+  nav.toc{border:2px solid var(--black);padding:16px 18px;margin-bottom:20px;background:var(--soft)}
+  nav.toc strong{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  nav.toc a{color:var(--blue);text-decoration:none;font-size:12px;font-weight:700;display:inline-block;margin:3px 14px 3px 0}
+  section{border:1px solid var(--line);border-top:5px solid var(--black);padding:22px 24px;margin-bottom:18px;background:var(--paper)}
+  section:target{border-color:var(--blue);border-top-color:var(--blue)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-size:10px;text-transform:uppercase;letter-spacing:.06em;border-top:1px solid var(--line)}
+  code, .path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:var(--soft);border:1px solid var(--line);padding:1px 5px;word-break:break-word}
+  pre{background:#111;color:#f3f3f3;padding:14px;overflow-x:auto;font-size:11px;line-height:1.55;border-left:4px solid var(--blue);margin:12px 0}
+  pre code{background:none;border:0;padding:0;color:inherit}
+  .ok,.warn,.danger,.info{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid;white-space:nowrap}
+  .ok{color:var(--green);border-color:#86efac;background:#f0fdf4}.warn{color:var(--gold);border-color:#fcd34d;background:#fffbeb}
+  .danger{color:var(--red);border-color:#fca5a5;background:#fef2f2}.info{color:var(--blue);border-color:#7dd3fc;background:#f0f9ff}
+  .note{border-left:4px solid var(--blue);background:#f0f9ff;padding:10px 14px;font-size:12px;margin:12px 0}
+  .caution{border-left:4px solid var(--gold);background:#fffbeb;padding:10px 14px;font-size:12px;margin:12px 0}
+  .danger-box{border-left:4px solid var(--red);background:#fef2f2;padding:10px 14px;font-size:12px;margin:12px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+  .card{border:1px solid var(--line);padding:14px}.card strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}.card p{margin:0;font-size:12px}
+  ul,ol{padding-left:18px} li{margin:5px 0}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+  .step{border:1px solid var(--line);padding:12px;background:#fff}
+  .step .n{display:inline-block;background:var(--black);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;margin-bottom:8px}
+  .step strong{display:block;font-size:12px;margin-bottom:4px}
+  .step p{margin:0;font-size:12px;color:#333}
+  footer{border-top:3px solid var(--black);margin-top:32px;padding-top:14px;color:var(--muted);font-size:11px;text-align:center}
+  @media (max-width:760px){h1{font-size:28px}.wrap{padding:0 14px 48px}section{padding:18px 14px}table{display:block;overflow-x:auto}}
+  @media print{body{font-size:10px}header.masthead{background:#fff;color:#000;border-bottom:3px solid #000}.kicker,.lead,footer{color:#444}section,nav.toc{border-color:#999}nav.toc{display:none}pre{background:#f5f5f5;color:#000;white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Informe técnico de arquitectura</div>
+    <h1>Ubicación, arquitectura y criterios de Curación y Diagnóstico</h1>
+    <p class="lead">Mapa completo del proyecto: dónde viven los archivos de curación y diagnóstico, cómo se conectan los módulos, qué criterios aplica cada flujo, qué arquitectura de desarrollo usa el sistema y qué cobertura tiene el README.</p>
+    <div class="meta">
+      <span>Fecha: 27 nov 2026</span>
+      <span>Workspace: talento-tech-valle</span>
+      <span>Stack: Next.js 14 + MCP + Supabase + LLM</span>
+      <span>Alcance: curación, diagnóstico, integración</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#resumen">1. Resumen ejecutivo</a>
+    <a href="#arquitectura">2. Arquitectura de desarrollo</a>
+    <a href="#mapa">3. Mapa de archivos</a>
+    <a href="#curacion">4. Módulo de curación</a>
+    <a href="#criterios-curacion">5. Criterios de curación</a>
+    <a href="#diagnostico">6. Módulo de diagnóstico</a>
+    <a href="#criterios-diagnostico">7. Criterios de diagnóstico</a>
+    <a href="#conexiones">8. Conexión entre módulos</a>
+    <a href="#datos">9. Datos, storage y env</a>
+    <a href="#readme">10. Cobertura en README</a>
+    <a href="#hallazgos">11. Hallazgos</a>
+  </nav>
+
+  <section id="resumen">
+    <h2>1. Resumen ejecutivo</h2>
+    <div class="grid">
+      <div class="card"><strong>Curación</strong><p>Flujo editorial: editor sube documento, BFF lo guarda en Supabase Storage, llama al MCP de curación, genera versiones curadas, permite editar/aprobar/publicar en la revista.</p></div>
+      <div class="card"><strong>Diagnóstico</strong><p>Flujo de empleabilidad: usuario autenticado envía GitHub/stack/descripción/captura, BFF guarda captura, llama MCP de diagnóstico, persiste reporte y opcionalmente crea proyecto Top 10.</p></div>
+      <div class="card"><strong>Patrón central</strong><p>BFF en Next.js (Route Handlers) + MCP servers stateless por dominio + Supabase como persistencia/auth/storage. El MCP procesa y devuelve JSON validado; el BFF decide qué guardar.</p></div>
+      <div class="card"><strong>README</strong><p>Sí entra: cubre arranque, arquitectura MCP, rutas, tablas, flujo de diagnóstico y variables. No cubre todos los archivos ni todos los criterios finos actuales de curación v1.3.</p></div>
+    </div>
+    <div class="note"><span class="info">Clave</span> Los MCPs no persisten datos directamente; reciben entrada (signed URL/contenido), usan LLM/herramientas y devuelven salida estructurada. La persistencia la hace el BFF con Supabase Admin.</div>
+  </section>
+
+  <section id="arquitectura">
+    <h2>2. Arquitectura de desarrollo</h2>
+    <table>
+      <thead><tr><th>Capa</th><th>Tecnología</th><th>Responsabilidad</th><th>Evidencia en código</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend / UI</td><td>Next.js 14 App Router, React 18, TypeScript, Tailwind</td><td>Páginas, formularios, visor de revista, workspace editorial.</td><td><code>package.json</code>, <code>app/*</code>, <code>components/*</code>, <code>context/MagazineContext.tsx</code></td></tr>
+        <tr><td>BFF / API</td><td>Next.js Route Handlers (<code>app/api/**/route.ts</code>), runtime Node.js</td><td>Autenticación, autorización por rol, validación, upload a Storage, invocación MCP, persistencia Supabase, respuesta JSON.</td><td><code>app/api/curation/*</code>, <code>app/api/diagnostic/analyze/route.ts</code>, <code>app/api/revista/articulos/route.ts</code></td></tr>
+        <tr><td>Integración MCP</td><td><code>@modelcontextprotocol/sdk</code>, cliente Streamable HTTP</td><td>Pool de conexiones, timeout, reintento limitado, parseo Zod de <code>structuredContent</code>.</td><td><code>lib/mcp-client.ts</code></td></tr>
+        <tr><td>MCP Curación</td><td>Express + MCP Server + Zod + extracción docx/odt/md + LLM JSON</td><td>Extraer documento, curar contenido, generar versiones, comparar versiones.</td><td><code>mcp/curation/src/index.ts</code></td></tr>
+        <tr><td>MCP Diagnóstico</td><td>Express + MCP Server + Zod + GitHub API + catálogo demanda + LLM JSON</td><td>Consultar demanda regional y generar reporte de empleabilidad.</td><td><code>mcp/diagnostic/src/index.ts</code>, <code>demanda.ts</code>, <code>github.ts</code></td></tr>
+        <tr><td>Shared MCP</td><td>mammoth, JSZip, fast-xml-parser, OpenAI SDK compatible</td><td>Extracción de texto/páginas/imágenes y completions JSON con validación Zod.</td><td><code>mcp/shared/src/extract.ts</code>, <code>mcp/shared/src/llm.ts</code></td></tr>
+        <tr><td>Persistencia / Auth / Storage</td><td>Supabase (Postgres, Auth, Storage, RLS)</td><td>Usuarios, artículos, versiones, diagnósticos, proyectos, buckets <code>documentos</code>, <code>capturas</code>, <code>portadas</code>.</td><td><code>README.md</code>, <code>supabase/migrations/*</code>, rutas API</td></tr>
+        <tr><td>Validación de contratos</td><td>Zod</td><td>Valida entradas/salidas de tools MCP y respuestas consumidas por BFF.</td><td><code>lib/api-types.ts</code>, schemas en MCPs</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Patrón arquitectónico</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><strong>UI</strong><p>Usuario interactúa en <code>/editor</code> o <code>/diagnostico</code>.</p></div>
+      <div class="step"><div class="n">2</div><strong>BFF</strong><p>Route Handler valida auth/rol/input y prepara datos.</p></div>
+      <div class="step"><div class="n">3</div><strong>Storage/DB</strong><p>Sube archivo/captura y genera signed URL temporal.</p></div>
+      <div class="step"><div class="n">4</div><strong>MCP</strong><p>Cliente MCP invoca tool por Streamable HTTP.</p></div>
+      <div class="step"><div class="n">5</div><strong>LLM/Reglas</strong><p>MCP extrae, aplica prompt/reglas, normaliza y valida con Zod.</p></div>
+      <div class="step"><div class="n">6</div><strong>Persistencia</strong><p>BFF guarda resultado en Supabase y responde a UI.</p></div>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <h2>3. Mapa de archivos</h2>
+
+    <h3>3.1 Curación</h3>
+    <table>
+      <thead><tr><th>Archivo</th><th>Tipo</th><th>Rol</th></tr></thead>
+      <tbody>
+        <tr><td><code>mcp/curation/src/index.ts</code></td><td>MCP server</td><td>Tools <code>extraer_documento</code>, <code>curar_contenido</code>, <code>comparar_versiones</code>; prompt v1.3; paginación 16; fallback 75%.</td></tr>
+        <tr><td><code>mcp/curation/dist/mcp/curation/src/index.js</code></td><td>Build</td><td>Compilado JS del MCP de curación; debe reflejar el source.</td></tr>
+        <tr><td><code>mcp/shared/src/extract.ts</code></td><td>Shared</td><td>Extrae docx/odt/md, detecta saltos de página, normaliza texto, extrae imágenes.</td></tr>
+        <tr><td><code>mcp/shared/src/llm.ts</code></td><td>Shared</td><td>Cliente OpenAI-compatible; <code>completeJson</code>; <code>response_format: json_object</code>; parse + Zod + normalización.</td></tr>
+        <tr><td><code>mcp/shared/src/http.ts</code></td><td>Shared</td><td>Descarga segura de archivos por URL (usada por MCPs).</td></tr>
+        <tr><td><code>lib/mcp-client.ts</code></td><td>BFF client</td><td>Conexión Streamable HTTP, pool, timeouts 30s/240s, reintento no-timeout, Zod parse.</td></tr>
+        <tr><td><code>lib/api-types.ts</code></td><td>Contrato</td><td>Schemas Zod de respuesta curación/diagnóstico usados por BFF.</td></tr>
+        <tr><td><code>app/api/curation/upload/route.ts</code></td><td>API BFF</td><td>Sube documento+imágenes, firma URLs, llama <code>curar_contenido</code>, crea artículo y versiones.</td></tr>
+        <tr><td><code>app/api/curation/generate/route.ts</code></td><td>API BFF</td><td>Regenera versiones para un artículo existente.</td></tr>
+        <tr><td><code>app/api/curation/versions/[id]/route.ts</code></td><td>API BFF</td><td>PATCH: edita versión curada, tags, portada; sube portada a bucket <code>portadas</code>.</td></tr>
+        <tr><td><code>app/api/curation/versions/[id]/select/route.ts</code></td><td>API BFF</td><td>Aprobar/publicar versión; copia campos a <code>articulos</code>; publica solo si <code>publicar=true</code>.</td></tr>
+        <tr><td><code>app/api/curation/articulos/[id]/route.ts</code></td><td>API BFF</td><td>GET/DELETE artículo del editor; elimina archivos de storage.</td></tr>
+        <tr><td><code>app/api/revista/articulos/route.ts</code></td><td>API pública</td><td>Lista artículos publicados para la revista.</td></tr>
+        <tr><td><code>app/api/revista/articulos-editoriales/route.ts</code></td><td>API editorial</td><td>Lista artículos/versiones para contexto editorial (usado por MagazineContext).</td></tr>
+        <tr><td><code>components/curation/EditorWorkspace.tsx</code></td><td>UI</td><td>Workspace del editor.</td></tr>
+        <tr><td><code>components/curation/DocumentUploader.tsx</code></td><td>UI</td><td>Subida de documento/imágenes y disparo de curación.</td></tr>
+        <tr><td><code>components/curation/CurationHistory.tsx</code></td><td>UI</td><td>Historial/versiones, editar y aprobar.</td></tr>
+        <tr><td><code>components/magazine/CurationTable.tsx</code></td><td>UI revista</td><td>Tabla/editorial de curación en revista.</td></tr>
+        <tr><td><code>context/MagazineContext.tsx</code></td><td>Estado</td><td>Carga artículos publicados/editoriales; mapea contenido publicado a páginas de revista; publica versión.</td></tr>
+        <tr><td><code>app/editor/page.tsx</code></td><td>Página</td><td>Ruta de curación/editorial.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.2 Diagnóstico</h3>
+    <table>
+      <thead><tr><th>Archivo</th><th>Tipo</th><th>Rol</th></tr></thead>
+      <tbody>
+        <tr><td><code>mcp/diagnostic/src/index.ts</code></td><td>MCP server</td><td>Tools <code>demanda_mercado</code>, <code>analizar_empleabilidad</code>; prompt, normalización, umbral postulable.</td></tr>
+        <tr><td><code>mcp/diagnostic/src/demanda.ts</code></td><td>Catálogo</td><td><code>DEMANDA_VALLE</code>: 14 tecnologías con demanda, tendencia y salario referencia.</td></tr>
+        <tr><td><code>mcp/diagnostic/src/github.ts</code></td><td>Señales</td><td>Consulta GitHub API: stars, forks, lenguajes, push, README, tests, CI, licencia, descripción.</td></tr>
+        <tr><td><code>app/api/diagnostic/analyze/route.ts</code></td><td>API BFF</td><td>Valida input, sube captura, firma URL, llama MCP, guarda diagnóstico, crea proyecto Top 10 si aplica.</td></tr>
+        <tr><td><code>lib/api-types.ts</code></td><td>Contrato</td><td><code>ReporteToolResponseSchema</code>.</td></tr>
+        <tr><td><code>components/diagnostic/DiagnosticForm.tsx</code></td><td>UI</td><td>Formulario controlado de diagnóstico.</td></tr>
+        <tr><td><code>components/diagnostic/DiagnosticResult.tsx</code></td><td>UI</td><td>Renderiza reporte: puntaje, nivel, fortalezas, red flags, recomendaciones.</td></tr>
+        <tr><td><code>app/diagnostico/page.tsx</code></td><td>Página</td><td>Ruta de diagnóstico.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 Integración transversal</h3>
+    <table>
+      <thead><tr><th>Archivo</th><th>Rol</th></tr></thead>
+      <tbody>
+        <tr><td><code>lib/mcp-client.ts</code></td><td>Cliente único para invocar MCP curación y diagnóstico.</td></tr>
+        <tr><td><code>lib/auth.ts</code></td><td><code>requireUser</code>, roles, manejo de errores API.</td></tr>
+        <tr><td><code>lib/supabase/server.ts</code></td><td>Clientes Supabase server/admin.</td></tr>
+        <tr><td><code>lib/storage.ts</code></td><td>Renovación de imágenes firmadas para revista pública.</td></tr>
+        <tr><td><code>.env.example</code></td><td>Variables de Supabase, MCP URLs, LLM, MCP_ALLOWED_HOSTS, GITHUB_TOKEN.</td></tr>
+        <tr><td><code>README.md</code></td><td>Guía de arranque, arquitectura MCP, rutas y flujo diagnóstico.</td></tr>
+        <tr><td><code>docs/01-arquitectura.md</code>, <code>docs/02-plan-implementacion.md</code>, <code>docs/03-informe-implementacion.md</code></td><td>Documentación de arquitectura/plan/informe.</td></tr>
+        <tr><td><code>supabase/migrations/0001_initial_schema.sql</code>, <code>0002_auth_publicacion.sql</code></td><td>Esquema, RLS, triggers, vista Top 10, auth/publicación.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="curacion">
+    <h2>4. Módulo de curación</h2>
+
+    <h3>Flujo end-to-end</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><strong>Upload</strong><p><code>POST /api/curation/upload</code> recibe archivo, título, variantes e imágenes.</p></div>
+      <div class="step"><div class="n">2</div><strong>Storage</strong><p>Guarda documento/imágenes en bucket <code>documentos</code> y genera signed URLs (300s).</p></div>
+      <div class="step"><div class="n">3</div><strong>MCP</strong><p>Llama <code>curar_contenido</code> en MCP curación con archivo, variantes, image_urls, tags.</p></div>
+      <div class="step"><div class="n">4</div><strong>Extracción</strong><p><code>extraerDocumento</code> obtiene texto, páginas e imágenes de docx/odt/md.</p></div>
+      <div class="step"><div class="n">5</div><strong>LLM + reglas</strong><p>Genera versiones JSON; ajusta a 16 páginas; fallback si pierde contenido.</p></div>
+      <div class="step"><div class="n">6</div><strong>Persistencia</strong><p>BFF crea <code>articulos</code> y <code>curacion_versiones</code>; UI permite editar/aprobar/publicar.</p></div>
+    </div>
+
+    <h3>Endpoints BFF de curación</h3>
+    <table>
+      <thead><tr><th>Endpoint</th><th>Método</th><th>Auth/Rol</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td><code>/api/curation/upload</code></td><td>POST</td><td>editor/admin</td><td>Valida MIME/tamaño, sube a Storage, invoca MCP, inserta artículo + versiones.</td></tr>
+        <tr><td><code>/api/curation/generate</code></td><td>POST</td><td>editor/admin</td><td>Regenera versiones de un artículo existente.</td></tr>
+        <tr><td><code>/api/curation/versions/[id]</code></td><td>PATCH</td><td>editor/admin dueño</td><td>Edita título, resumen, contenido, tags, portada; sube portada a <code>portadas</code>.</td></tr>
+        <tr><td><code>/api/curation/versions/[id]/select</code></td><td>PATCH</td><td>editor/admin dueño</td><td>Aprobar o publicar versión. Publica solo con <code>{publicar:true}</code>.</td></tr>
+        <tr><td><code>/api/curation/articulos/[id]</code></td><td>GET/DELETE</td><td>editor/admin dueño</td><td>Consulta/elimina artículo y limpia archivos en Storage.</td></tr>
+        <tr><td><code>/api/revista/articulos</code></td><td>GET</td><td>público</td><td>Devuelve artículos publicados para visor.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tools MCP de curación</h3>
+    <table>
+      <thead><tr><th>Tool</th><th>Entrada</th><th>Salida / función</th></tr></thead>
+      <tbody>
+        <tr><td><code>extraer_documento</code></td><td><code>archivo_url</code> o <code>contenido_base64</code>, mime, nombre</td><td>Texto, páginas, imágenes extraídas, metadatos.</td></tr>
+        <tr><td><code>curar_contenido</code></td><td>archivo, variantes 1-5, idioma, tags_actuales, image_urls</td><td>Versiones curadas, texto extraído, páginas originales/publicadas, imágenes, modelo, prompt_version, tokens.</td></tr>
+        <tr><td><code>comparar_versiones</code></td><td>versionA, versionB, etiquetas</td><td>Diff unified en markdown.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="criterios-curacion">
+    <h2>5. Criterios de curación</h2>
+
+    <h3>Criterios de entrada y seguridad</h3>
+    <table>
+      <thead><tr><th>Criterio</th><th>Implementación</th><th>Archivo</th></tr></thead>
+      <tbody>
+        <tr><td>Rol autorizado</td><td>Solo <code>editor</code> o <code>admin</code> en upload/generate/patch/select/delete.</td><td><code>app/api/curation/*</code></td></tr>
+        <tr><td>Formatos permitidos</td><td>DOCX, ODT, Markdown, texto plano.</td><td><code>app/api/curation/upload/route.ts</code></td></tr>
+        <tr><td>Tamaño máximo</td><td>Archivo 20 MB; portada 10 MB; imágenes de curación hasta 5 archivos.</td><td><code>upload/route.ts</code>, <code>versions/[id]/route.ts</code></td></tr>
+        <tr><td>Propiedad</td><td>El editor solo opera sobre artículos propios (<code>editor_id === user.id</code>).</td><td><code>generate</code>, <code>versions</code>, <code>articulos/[id]</code></td></tr>
+        <tr><td>Acceso a archivos</td><td>Signed URLs temporales (300s) para MCP; descarga MCP validada por host permitido.</td><td><code>upload/generate</code>, <code>mcp/shared/src/http.ts</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Criterios editoriales / LLM</h3>
+    <table>
+      <thead><tr><th>Criterio</th><th>Valor actual</th><th>Evidencia</th></tr></thead>
+      <tbody>
+        <tr><td>Versión de prompt</td><td><code>curacion-v1.3-contenido-completo</code></td><td><code>mcp/curation/src/index.ts:11</code></td></tr>
+        <tr><td>Páginas publicadas</td><td>Exactamente 16 (<code>PAGINAS_REVISTA=16</code>)</td><td><code>index.ts:12,88,89,285</code></td></tr>
+        <tr><td>Fidelidad</td><td>Corregir ortografía/gramática, mejorar redacción, no inventar datos/cifras/citas.</td><td><code>systemPrompt()</code></td></tr>
+        <tr><td>Conservación de contenido</td><td>Conservar texto completo, párrafo por párrafo; no resumir en una línea.</td><td><code>systemPrompt()</code></td></tr>
+        <tr><td>Marcador de página</td><td>Conservar <code>[[PAGINA]]</code> en <code>contenido_curado_md</code>; <code>paginas_curadas</code> sin marcadores.</td><td><code>index.ts:87-89</code>, <code>extract.ts:5,41-46</code></td></tr>
+        <tr><td>Variantes</td><td>1 a 5; enfoques conservadora/equilibrada/divulgativa rotando.</td><td><code>index.ts:15-19,209,234-237</code></td></tr>
+        <tr><td>Tags</td><td>Máximo 8, en minúsculas.</td><td><code>index.ts:96,275</code></td></tr>
+        <tr><td>Resumen</td><td>Máximo 240 chars pedido al LLM; BFF/MCP recorta a 600 en persistencia defensiva.</td><td><code>index.ts:84,274</code></td></tr>
+        <tr><td>Portada</td><td>LLM sugiere <code>indice_imagen_portada</code> o <code>sugerencia_portada</code>; BFF prioriza URLs de imágenes subidas.</td><td><code>index.ts:256-263</code></td></tr>
+        <tr><td>Confianza</td><td>Número 0-1 devuelto por LLM y validado por Zod.</td><td><code>index.ts:34,56</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Criterios técnicos de paginación y calidad</h3>
+    <table>
+      <thead><tr><th>Criterio</th><th>Regla</th><th>Efecto</th></tr></thead>
+      <tbody>
+        <tr><td>Extracción por página</td><td>DOCX/ODT detectan saltos de página, <code>[[PAGINA]]</code>, pagebreaks XML; MD/texto se divide por marcadores.</td><td>Conserva estructura original cuando existe.</td></tr>
+        <tr><td>Ajuste a 16 páginas</td><td><code>ajustarPaginas</code>: si hay más, fusiona; si hay menos, <code>repartirTexto</code> por caracteres con corte en espacio.</td><td>Salida siempre compatible con revista de 16 páginas.</td></tr>
+        <tr><td>Fallback anti-resumen</td><td>Si el texto curado tiene &lt; 75% de caracteres respecto al original ajustado, usa páginas originales.</td><td>Evita regresión a resúmenes cortos (incidente v1.2).</td></tr>
+        <tr><td>Texto mínimo</td><td>Si el documento extraído tiene &lt; 40 caracteres, se rechaza.</td><td>Evita curaciones vacías o basura.</td></tr>
+        <tr><td>Publicación</td><td>Aprobar guarda <code>estado=aprobado</code>; publicar requiere <code>publicar:true</code> y setea <code>published_at</code>.</td><td>Separa edición/aprobación de visibilidad pública.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="diagnostico">
+    <h2>6. Módulo de diagnóstico</h2>
+
+    <h3>Flujo end-to-end</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><strong>Input</strong><p>Usuario autenticado envía GitHub, descripción, stack, inglés, nombre, captura opcional y consentimiento.</p></div>
+      <div class="step"><div class="n">2</div><strong>Validación BFF</strong><p>Valida URL GitHub, descripción &ge; 20 chars, stack no vacío, captura base64 válida y &le; 10 MB.</p></div>
+      <div class="step"><div class="n">3</div><strong>Storage</strong><p>Sube captura a bucket <code>capturas</code> y crea signed URL de 600s.</p></div>
+      <div class="step"><div class="n">4</div><strong>MCP</strong><p>Llama <code>analizar_empleabilidad</code> con stack, GitHub, descripción, screenshot_url, nivel_ingles.</p></div>
+      <div class="step"><div class="n">5</div><strong>Señales</strong><p>MCP consulta demanda Valle y señales GitHub; descarga imagen; arma prompt; pide JSON al LLM.</p></div>
+      <div class="step"><div class="n">6</div><strong>Persistencia</strong><p>Guarda en <code>diagnosticos</code>; si <code>postulable_top10</code> y consentimiento, crea <code>proyectos</code>.</p></div>
+    </div>
+
+    <h3>Endpoints y tools</h3>
+    <table>
+      <thead><tr><th>Componente</th><th>Nombre</th><th>Rol</th></tr></thead>
+      <tbody>
+        <tr><td>BFF</td><td><code>POST /api/diagnostic/analyze</code></td><td>Orquesta validación, captura, MCP, persistencia y creación opcional de proyecto Top 10.</td></tr>
+        <tr><td>MCP tool</td><td><code>demanda_mercado</code></td><td>Devuelve catálogo de demanda regional por región (actualmente usa catálogo Valle).</td></tr>
+        <tr><td>MCP tool</td><td><code>analizar_empleabilidad</code></td><td>Genera reporte con puntaje, nivel, resumen, foco, red flags, fortalezas, recomendaciones y postulabilidad.</td></tr>
+        <tr><td>UI</td><td><code>DiagnosticForm.tsx</code> / <code>DiagnosticResult.tsx</code></td><td>Captura entrada y muestra reporte.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="criterios-diagnostico">
+    <h2>7. Criterios de diagnóstico</h2>
+
+    <h3>Criterios de scoring</h3>
+    <table>
+      <thead><tr><th>Criterio</th><th>Peso / regla</th><th>Fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Cobertura de stack vs demanda regional</td><td><strong>55%</strong></td><td><code>mcp/diagnostic/src/index.ts</code> systemPrompt.</td></tr>
+        <tr><td>Calidad evidenciable del perfil</td><td><strong>25%</strong>: README, tests, CI, licencia, actividad reciente, claridad descripción.</td><td><code>index.ts</code> + <code>github.ts</code>.</td></tr>
+        <tr><td>Señales de captura y nivel de inglés</td><td><strong>20%</strong></td><td><code>index.ts</code>.</td></tr>
+        <tr><td>Red flags</td><td>Resta 3 a 10 puntos por red flag confirmada; no inventar si falta evidencia.</td><td><code>index.ts</code>.</td></tr>
+        <tr><td>Umbral Top 10</td><td><code>postulable_top10 = puntaje >= 75</code>.</td><td><code>index.ts:13,207</code>.</td></tr>
+        <tr><td>Nivel</td><td>Valores finales: <code>inicial</code>, <code>intermedio</code>, <code>avanzado</code>. Normaliza alias como junior/senior y usa fallback por puntaje.</td><td><code>index.ts:36-45,86</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Catálogo de demanda Valle (actual)</h3>
+    <table>
+      <thead><tr><th>Tecnología</th><th>Demanda</th><th>Tendencia</th><th>Salario ref USD</th></tr></thead>
+      <tbody>
+        <tr><td>TypeScript</td><td>92</td><td>alta</td><td>1300</td></tr>
+        <tr><td>React</td><td>88</td><td>alta</td><td>1200</td></tr>
+        <tr><td>Node.js</td><td>84</td><td>alta</td><td>1150</td></tr>
+        <tr><td>SQL / PostgreSQL</td><td>81</td><td>alta</td><td>1100</td></tr>
+        <tr><td>Python</td><td>79</td><td>alta</td><td>1150</td></tr>
+        <tr><td>Docker</td><td>72</td><td>media</td><td>1250</td></tr>
+        <tr><td>Git / CI-CD</td><td>70</td><td>media</td><td>1050</td></tr>
+        <tr><td>Testing automatizado</td><td>66</td><td>media</td><td>1200</td></tr>
+        <tr><td>Next.js</td><td>63</td><td>media</td><td>1250</td></tr>
+        <tr><td>AWS / GCP</td><td>61</td><td>media</td><td>1450</td></tr>
+        <tr><td>Inglés técnico B2+</td><td>74</td><td>alta</td><td>1400</td></tr>
+        <tr><td>Java / Spring</td><td>48</td><td>media</td><td>1200</td></tr>
+        <tr><td>Go</td><td>35</td><td>baja</td><td>1500</td></tr>
+        <tr><td>GraphQL</td><td>29</td><td>baja</td><td>1300</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Señales GitHub usadas</h3>
+    <table>
+      <thead><tr><th>Señal</th><th>Cómo se obtiene</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>repo, stars, forks</td><td>GitHub API <code>/repos/:owner/:repo</code>.</td><td>Evidencia básica de actividad/visibilidad.</td></tr>
+        <tr><td>lenguajes</td><td><code>/repos/:owner/:repo/languages</code>.</td><td>Contraste con stack declarado y demanda.</td></tr>
+        <tr><td>ultimo_push</td><td>Campo <code>pushed_at</code>.</td><td>Actividad reciente.</td></tr>
+        <tr><td>tiene_readme / licencia</td><td>Nombres en contenido raíz.</td><td>Calidad documental.</td></tr>
+        <tr><td>tiene_tests</td><td>Carpetas/archivos comunes: test, tests, __tests__, spec, e2e, jest/vitest/pytest/etc.</td><td>Madurez de ingeniería.</td></tr>
+        <tr><td>tiene_ci</td><td>.github, Jenkinsfile, .gitlab-ci.yml, azure-pipelines.yml.</td><td>Práctica de integración/entrega.</td></tr>
+        <tr><td>descripcion</td><td>Descripción del repo.</td><td>Claridad del proyecto.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Normalización y robustez</h3>
+    <ul>
+      <li><strong>Normalización de salida LLM:</strong> <code>normalizarReporte()</code> ajusta puntaje a 0-100, mapea nivel a inicial/intermedio/avanzado, recorta listas y rellena resumen por defecto.</li>
+      <li><strong>Postulación:</strong> solo crea proyecto Top 10 si <code>reporte.postulable_top10 === true</code> y <code>consentimientoPublicacion === true</code>.</li>
+      <li><strong>Captura opcional:</strong> si no hay captura, el diagnóstico sigue con señales disponibles; screenshot_url se firma por 600s.</li>
+      <li><strong>Degradación GitHub:</strong> si falla GitHub o falta token/rate limit, <code>github_signals</code> puede ser null; el prompt lo recibe como señal objetiva.</li>
+    </ul>
+  </section>
+
+  <section id="conexiones">
+    <h2>8. Conexión entre módulos</h2>
+    <table>
+      <thead><tr><th>Origen</th><th>Destino</th><th>Mecanismo</th><th>Datos clave</th></tr></thead>
+      <tbody>
+        <tr><td>UI editor</td><td><code>/api/curation/upload</code></td><td>HTTP POST FormData</td><td>archivo, título, variantes, imágenes.</td></tr>
+        <tr><td>API curación</td><td>Supabase Storage <code>documentos</code></td><td>Admin SDK upload + signed URL</td><td>rutaArchivo, rutasImagenes, signed URLs 300s.</td></tr>
+        <tr><td>API curación</td><td>MCP curación <code>curar_contenido</code></td><td><code>llamarToolMCP</code> Streamable HTTP</td><td>archivo_url, variantes, image_urls, tags_actuales.</td></tr>
+        <tr><td>MCP curación</td><td>Shared extract/LLM</td><td>Imports locales</td><td>texto/páginas/imágenes; JSON validado por Zod.</td></tr>
+        <tr><td>API curación</td><td>Supabase DB</td><td>insert/update</td><td><code>articulos</code>, <code>curacion_versiones</code>.</td></tr>
+        <tr><td>UI revista</td><td><code>/api/revista/articulos</code></td><td>fetch GET</td><td>artículos publicados, contenido_md, portada, autor.</td></tr>
+        <tr><td>MagazineContext</td><td>Visor revista</td><td>React Context</td><td>mapea contenido publicado a 16 páginas.</td></tr>
+        <tr><td>UI diagnóstico</td><td><code>/api/diagnostic/analyze</code></td><td>HTTP POST JSON</td><td>github, stack, descripción, screenshotDataUrl, consentimiento.</td></tr>
+        <tr><td>API diagnóstico</td><td>Storage <code>capturas</code></td><td>upload + signed URL 600s</td><td>captura del portafolio.</td></tr>
+        <tr><td>API diagnóstico</td><td>MCP diagnóstico <code>analizar_empleabilidad</code></td><td><code>llamarToolMCP</code></td><td>github_url, stack, descripcion, screenshot_url, nivel_ingles.</td></tr>
+        <tr><td>MCP diagnóstico</td><td>GitHub API / demanda local / LLM</td><td>fetch + catálogo + completeJson</td><td>señales GitHub, DEMANDA_VALLE, reporte normalizado.</td></tr>
+        <tr><td>API diagnóstico</td><td>Supabase DB</td><td>insert</td><td><code>diagnosticos</code>; opcional <code>proyectos</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Contrato de datos MCP ↔ BFF</h3>
+    <div class="note">
+      <p><strong>Curación:</strong> BFF valida con <code>CurarToolResponseSchema</code> (<code>lib/api-types.ts</code>). Espera versiones, texto extraído, páginas, imágenes, modelo, prompt_version, tokens.</p>
+      <p><strong>Diagnóstico:</strong> BFF valida con <code>ReporteToolResponseSchema</code>. Espera puntaje, nivel, resumen, tecnologías foco, red flags, fortalezas, recomendaciones, modelo, prompt_version, tokens, postulable_top10, github_signals.</p>
+    </div>
+  </section>
+
+  <section id="datos">
+    <h2>9. Datos, storage y configuración</h2>
+
+    <h3>Tablas / buckets relevantes</h3>
+    <table>
+      <thead><tr><th>Recurso</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>articulos</code></td><td>Metadatos editoriales, estado, contenido_md publicado, portada, version_activa_id, published_at.</td></tr>
+        <tr><td><code>curacion_versiones</code></td><td>Versiones generadas/editadas: título, contenido, resumen, tags, confianza, modelo, prompt_version.</td></tr>
+        <tr><td><code>diagnosticos</code></td><td>Reporte privado por usuario: puntaje, nivel, stack, github, reporte JSON, tecnologías foco, red flags.</td></tr>
+        <tr><td><code>proyectos</code></td><td>Top 10: creado solo si postulable y con consentimiento.</td></tr>
+        <tr><td><code>usuarios</code></td><td>Perfil/rol; editor/admin requerido para curación.</td></tr>
+        <tr><td>Bucket <code>documentos</code></td><td>Archivos originales e imágenes de curación.</td></tr>
+        <tr><td>Bucket <code>capturas</code></td><td>Capturas de diagnóstico.</td></tr>
+        <tr><td>Bucket <code>portadas</code></td><td>Portadas editoriales/publicadas.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Variables de entorno</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></td><td>Supabase cliente/UI.</td></tr>
+        <tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>Operaciones server-side/admin en BFF.</td></tr>
+        <tr><td><code>MCP_CURACION_URL</code>, <code>MCP_DIAGNOSTICO_URL</code></td><td>Endpoints MCP Streamable HTTP.</td></tr>
+        <tr><td><code>OPENAI_API_KEY</code>, <code>OPENAI_BASE_URL</code></td><td>Proveedor LLM compatible OpenAI; en local puede apuntar a Gemini.</td></tr>
+        <tr><td><code>CURACION_MODEL</code>, <code>DIAGNOSTICO_MODEL</code></td><td>Modelo por agente.</td></tr>
+        <tr><td><code>MCP_ALLOWED_HOSTS</code></td><td>Whitelist de hosts para descarga segura de signed URLs.</td></tr>
+        <tr><td><code>GITHUB_TOKEN</code></td><td>Opcional; mejora límites de GitHub API para señales.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="readme">
+    <h2>10. ¿Entra al README del proyecto?</h2>
+    <table>
+      <thead><tr><th>Pregunta</th><th>Respuesta</th><th>Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>¿Curación está en README?</td><td><span class="ok">Sí, parcialmente</span></td><td>README menciona <code>mcp/curation</code>, endpoint/editor, Supabase, y la arquitectura MCP general. No documenta a detalle v1.3, fallback 75%, 16 páginas, ni todos los endpoints.</td></tr>
+        <tr><td>¿Diagnóstico está en README?</td><td><span class="ok">Sí</span></td><td>Tiene sección “Flujo del diagnóstico con IA”, rutas, tablas, variables y relación con Top 10.</td></tr>
+        <tr><td>¿Arquitectura está en README?</td><td><span class="ok">Sí, resumida</span></td><td>Incluye capa MCP, docs relacionados y arranque local. La arquitectura detallada está más en <code>docs/01-arquitectura.md</code>.</td></tr>
+        <tr><td>¿Criterios finos de curación/diagnóstico están completos en README?</td><td><span class="warn">No completo</span></td><td>Faltan detalles operativos actuales: prompt v1.3, reparto/fallback de páginas, contratos Zod exactos, umbral 75, pesos 55/25/20, normalización de niveles, reglas de publicación/aprobación.</td></tr>
+        <tr><td>¿Mapa exacto de archivos está en README?</td><td><span class="warn">No completo</span></td><td>README da estructura general; este informe cubre el mapa específico de curación/diagnóstico.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><span class="info">Conclusión README</span> README sí incluye curación y diagnóstico a nivel operativo/arquitectónico, pero no es la fuente completa para criterios internos actuales. Para onboarding técnico fino, conviene complementar con este informe o actualizar README/docs.</div>
+  </section>
+
+  <section id="hallazgos">
+    <h2>11. Hallazgos y observaciones</h2>
+    <table>
+      <thead><tr><th>Hallazgo</th><th>Tipo</th><th>Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>Separación BFF/MCP clara</td><td><span class="ok">Fortaleza</span></td><td>MCP procesa; BFF persiste. Facilita cambiar proveedor LLM o escalar agentes.</td></tr>
+        <tr><td>Validación con Zod en ambos extremos</td><td><span class="ok">Fortaleza</span></td><td>Reduce respuestas malformadas del LLM y contratos rotos.</td></tr>
+        <tr><td>Fallback de curación</td><td><span class="ok">Fortaleza</span></td><td>El umbral 75% protege contra pérdida de contenido por resúmenes.</td></tr>
+        <tr><td>Diagnóstico depende de calidad de señales</td><td><span class="warn">Riesgo</span></td><td>GitHub puede ser null; captura opcional; catálogo de demanda es estático/local.</td></tr>
+        <tr><td>README desactualizable frente a reglas finas</td><td><span class="warn">Riesgo</span></td><td>Los criterios cambian en código/prompts; README puede quedar atrás si no se versiona junto al cambio.</td></tr>
+        <tr><td>Costos/latencia LLM</td><td><span class="warn">Riesgo</span></td><td>Curación genera hasta 5 variantes con imágenes/texto largo; timeout tool 240s y maxDuration 300s.</td></tr>
+        <tr><td>Publicación editorial</td><td><span class="info">Regla</span></td><td>“Editar y aprobar” no publica; “Publicar en revista” sí. La UI y select route deben mantenerse alineadas.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="danger-box"><span class="danger">Nota operativa</span> No ejecutar <code>next build</code> y <code>next dev</code> sobre el mismo <code>.next</code>. Para build local con fuentes: <code>NEXT_FONT_GOOGLE_MOCKED_RESPONSES=/tmp/opencode/font-mocks.js npm run build</code>.</div>
+  </section>
+
+  <footer>
+    Valmar Editorial · Informe técnico de curación y diagnóstico · Generado a partir del código fuente del workspace <code>/home/ekn47/Documents/plataformaDigital/talento-tech-valle</code>.
+  </footer>
+</div>
+</body>
+</html>

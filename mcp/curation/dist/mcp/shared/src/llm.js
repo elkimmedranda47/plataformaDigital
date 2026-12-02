@@ -26,7 +26,8 @@ export async function completeJson(options) {
         ],
     });
     const raw = response.choices[0]?.message?.content ?? "{}";
-    const data = options.schema.parse(JSON.parse(raw));
+    const crudo = JSON.parse(raw);
+    const data = options.schema.parse(options.normalizar ? options.normalizar(crudo) : crudo);
     return {
         data,
         meta: {

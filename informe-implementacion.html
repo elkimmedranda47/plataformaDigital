@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Informe de implementación — Talento Tech Valle</title>
+<title>Informe de implementación — Valmar Editorial</title>
 <style>
   :root {
     --bg: #0b1220;
@@ -141,7 +141,7 @@
 
 <header class="hero">
   <div class="kicker">Informe de implementación · MVP arquitectónico</div>
-  <h1>Talento Tech Valle<br /><span style="color:var(--accent)">Revista Tech Valle</span></h1>
+  <h1>Valmar Editorial<br /><span style="color:var(--accent)">Valmar Editorial</span></h1>
   <p class="lead">Plataforma web para impulsar el primer empleo de estudiantes de Ingeniería de Sistemas y validar emprendimientos, construida sobre Next.js 14, Supabase y dos servidores MCP stateless.</p>
   <div class="chips">
     <span class="chip">Fecha: 22 de noviembre de 2026</span>
@@ -175,7 +175,7 @@
     <li><strong>Servidores MCP (Node.js/TypeScript, Streamable HTTP):</strong> dos agentes stateless — <em>Curación</em> y <em>Diagnóstico</em> — con tools tipadas con Zod que delegan el razonamiento a un LLM.</li>
   </ol>
   <p>El cambio arquitectónico más importante es que <strong>el MCP no persiste datos</strong>: recibe contenido (o una signed URL), devuelve un objeto validado y el BFF decide qué guardar. Esto permite escalar los MCP horizontalmente, cambiar el proveedor de IA sin migrar datos y sustituir un agente modificando una sola variable de entorno.</p>
-  <p><strong>Nombre recomendado:</strong> <em>Talento Tech Valle</em> como marca paraguas y <em>Revista Tech Valle</em> como marca editorial. Se descarta «Revista Tech» por ser genérico.</p>
+  <p><strong>Nombre recomendado:</strong> <em>Valmar Editorial</em> como marca paraguas y <em>Valmar Editorial</em> como marca editorial. Se descarta «Revista Tech» por ser genérico.</p>
 </section>
 
 <section id="alcance">
@@ -434,7 +434,7 @@ cd mcp/diagnostic &amp;&amp; npm install &amp;&amp; npm run dev</code></pre>
   </table>
 </section>
 
-<footer>Talento Tech Valle · Informe de implementación v1.0 · 22 de noviembre de 2026</footer>
+<footer>Valmar Editorial · Informe de implementación v1.0 · 22 de noviembre de 2026</footer>
 
 </div>
 </body>

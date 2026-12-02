@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valor para instituciones y empresas — Valmar Editorial</title>
+<style>
+  :root {
+    --black: #000;
+    --ink: #1a1a1a;
+    --muted: #757575;
+    --blue: #057dbc;
+    --line: #d6d6d6;
+    --paper: #fff;
+    --soft: #f5f5f5;
+    --gold: #8a5a00;
+    --red: #b91c1c;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+  header.masthead { background: var(--black); color: #fff; padding: 28px 0 24px; margin-bottom: 28px; }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker { color: #9a9a9a; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--black); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+  h4 { font-size: 12px; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  p { margin: 9px 0; }
+  .lead { color: #d6d6d6; max-width: 840px; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { border: 1px solid #444; color: #ddd; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding: 4px 9px; }
+  nav.toc { border: 2px solid var(--black); padding: 16px 18px; margin-bottom: 20px; background: var(--soft); }
+  nav.toc strong { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 14px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 22px 24px; margin-bottom: 18px; background: var(--paper); }
+  section:target { border-color: var(--blue); border-top-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: var(--soft); border: 1px solid var(--line); padding: 1px 5px; word-break: break-word; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; overflow-x: auto; font-size: 11px; line-height: 1.55; white-space: pre-wrap; }
+  .ok, .warn, .danger, .info { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .ok { color: var(--green); border-color: #86efac; background: #f0fdf4; }
+  .warn { color: var(--gold); border-color: #fcd34d; background: #fffbeb; }
+  .danger { color: var(--red); border-color: #fca5a5; background: #fef2f2; }
+  .info { color: var(--blue); border-color: #7dd3fc; background: #f0f9ff; }
+  .note { border-left: 4px solid var(--blue); background: #f0f9ff; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .caution { border-left: 4px solid var(--gold); background: #fffbeb; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .success { border-left: 4px solid var(--green); background: #f0fdf4; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .quote { border-left: 5px solid var(--blue); background: var(--soft); padding: 14px 16px; margin: 14px 0; font-size: 13px; }
+  .quote strong { color: var(--blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); padding: 14px; }
+  .card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 12px; }
+  .big { font-size: 16px; font-weight: 800; line-height: 1.45; }
+  .hook { background: var(--black); color: #fff; padding: 18px 20px; margin: 16px 0; border-left: 6px solid var(--blue); }
+  .hook .kicker { color: #9a9a9a; }
+  .hook p { font-size: 15px; font-weight: 800; margin: 6px 0 0; }
+  ol.steps { counter-reset: paso; list-style: none; padding: 0; }
+  ol.steps li { counter-increment: paso; position: relative; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--line); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before { content: counter(paso); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; background: var(--black); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  footer { border-top: 3px solid var(--black); margin-top: 32px; padding-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 760px) {
+    h1 { font-size: 28px; }
+    .wrap { padding: 0 14px 48px; }
+    section { padding: 18px 14px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { font-size: 10px; }
+    header.masthead { background: #fff; color: #000; border-bottom: 3px solid #000; }
+    .kicker, .lead, footer { color: #444; }
+    section, nav.toc { border-color: #999; }
+    nav.toc { display: none; }
+    pre, .quote, .hook { background: #f5f5f5; color: #000; white-space: pre-wrap; }
+    .hook { border: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Profundización comercial</div>
+    <h1>Qué vendemos y por qué una institución o empresa pagaría</h1>
+    <p class="lead">Complemento del punto 6 del pitch financiero. Explica en lenguaje de negocio qué servicio recibe cada cliente, por qué se paga como suscripción y cómo se traduce en valor mediable para universidades, empresas y alianzas regionales.</p>
+    <div class="meta">
+      <span>Fecha: 27 nov 2026</span>
+      <span>Enfoque: valor para el cliente</span>
+      <span>Complemento: pitch-inversores-talento-tech-valle.html</span>
+      <span>Estado: propuesta a validar</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#idea">1. La idea en una frase</a>
+    <a href="#servicios">2. Qué vendemos exactamente</a>
+    <a href="#suscripcion">3. Por qué suscripción y no venta única</a>
+    <a href="#universidad">4. Valor para la universidad</a>
+    <a href="#empresa">5. Valor para la empresa</a>
+    <a href="#entregables">6. Entregables concretos</a>
+    <a href="#roi">7. Ejemplo de retorno para el cliente</a>
+    <a href="#objeciones">8. Objeciones y respuestas</a>
+    <a href="#piloto">9. Piloto y cierre comercial</a>
+  </nav>
+
+  <section id="idea">
+    <h2>1. La idea en una frase</h2>
+    <p class="big">No vendemos diagnósticos sueltos ni una revista: vendemos un sistema continuo para saber qué talento hay, qué falta y cómo mostrarlo.</p>
+    <div class="grid">
+      <div class="card"><strong>Para la universidad</strong><p>Le vendemos información accionable sobre sus estudiantes, reputación y resultados de empleabilidad.</p></div>
+      <div class="card"><strong>Para la empresa</strong><p>Le vendemos señales verificables de talento y acceso temprano a una comunidad de jóvenes del Valle.</p></div>
+      <div class="card"><strong>Para el inversionista</strong><p>Le vendemos una operación repetible con ingresos recurrentes, datos propios y bajo costo marginal.</p></div>
+      <div class="card"><strong>Para el estudiante</strong><p>Le damos claridad, reporte, visibilidad y ruta concreta para mejorar.</p></div>
+    </div>
+    <div class="quote"><strong>Frase de negocio:</strong> “La institución compra empleabilidad medible y reputación; la empresa compra talento mejor filtrado y acceso a una comunidad; el estudiante recibe dirección y visibilidad.”</div>
+  </section>
+
+  <section id="servicios">
+    <h2>2. Qué vendemos exactamente</h2>
+    <table>
+      <thead><tr><th>Servicio</th><th>Qué hace</th><th>Qué recibe el cliente</th><th>Cómo se cobra</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Diagnóstico de empleabilidad</strong></td>
+          <td>Cruza GitHub, stack, descripción y captura con demanda tecnológica del Valle.</td>
+          <td>Reporte individual con puntaje, nivel, fortalezas, brechas y recomendaciones.</td>
+          <td>Incluido en suscripción institucional o COP 35.000 transacción.</td>
+        </tr>
+        <tr>
+          <td><strong>Dashboard institucional</strong></td>
+          <td>Agrupa resultados por cohorte, carrera o sede.</td>
+          <td>Porcentaje postulable, tecnologías más débiles, evolución mensual y alertas.</td>
+          <td>Incluido en suscripción.</td>
+        </tr>
+        <tr>
+          <td><strong>Top 10 Emprendiendo</strong></td>
+          <td>Ranking semanal de proyectos con likes, estrellas y comentarios.</td>
+          <td>Visibilidad para proyectos de estudiantes y visibilidad para la institución.</td>
+          <td>Incluido; alianzas pueden patrocinar categorías.</td>
+        </tr>
+        <tr>
+          <td><strong>Revista curada</strong></td>
+          <td>Convierte documentos en una edición de 16 páginas con IA y aprobación humana.</td>
+          <td>Pieza editorial co-branded para contar historias, proyectos y resultados.</td>
+          <td>COP 1.200.000 por edición o paquete trimestral.</td>
+        </tr>
+        <tr>
+          <td><strong>Reporte ejecutivo</strong></td>
+          <td>Traduce datos técnicos en decisiones para decanato, RRHH o dirección comercial.</td>
+          <td>PDF mensual o trimestral con hallazgos, comparación y recomendaciones.</td>
+          <td>Incluido en suscripción.</td>
+        </tr>
+        <tr>
+          <td><strong>Acompañamiento</strong></td>
+          <td>Ayuda a interpretar resultados y activar planes de mejora.</td>
+          <td>Sesiones de trabajo con empleabilidad, docentes o equipo de talento.</td>
+          <td>Incluido según plan.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Lo que no somos</h3>
+    <ul>
+      <li>No somos un test de personalidad ni un cuestionario genérico.</li>
+      <li>No somos una plataforma de cursos; no prometemos enseñar contenido.</li>
+      <li>No somos una bolsa de empleo tradicional basada solo en hojas de vida.</li>
+      <li>No somos “ChatGPT con un formulario”: hay datos regionales, reglas, consentimiento, trazabilidad y revisión humana.</li>
+    </ul>
+
+    <h3>Lo que sí somos</h3>
+    <div class="success"><span class="ok">Definición</span> Un sistema operativo de empleabilidad y reputación para el ecosistema tecnológico del Valle: mide talento con evidencia, lo explica con datos y lo muestra con historias verificables.</div>
+  </section>
+
+  <section id="suscripcion">
+    <h2>3. ¿Por qué suscripción y no una venta única?</h2>
+    <p>Porque el valor no está en un diagnóstico aislado. Está en <strong>volver a medir, comparar y actuar</strong> cada vez que entra una nueva cohorte, cambia la demanda tecnológica o la institución necesita reportar resultados.</p>
+
+    <table>
+      <thead><tr><th>Razón</th><th>Qué cambia con el tiempo</th><th>Por eso se paga cada mes</th></tr></thead>
+      <tbody>
+        <tr><td>Nuevas cohortes</td><td>Cada semestre entran estudiantes nuevos.</td><td>La institución necesita diagnóstico continuo, no uno solo.</td></tr>
+        <tr><td>Demanda tecnológica</td><td>Las tecnologías y salarios de referencia cambian.</td><td>El catálogo regional debe actualizarse.</td></tr>
+        <tr><td>Comparación</td><td>Un dato suelto no muestra tendencia.</td><td>El dashboard convierte datos en decisión académica.</td></tr>
+        <tr><td>Empleabilidad</td><td>Los resultados deben reportarse a dirección, acreditación o aliados.</td><td>El reporte ejecutivo es recurrente.</td></tr>
+        <tr><td>Reputación</td><td>Los proyectos y la revista necesitan nuevas ediciones.</td><td>La narrativa institucional se mantiene viva.</td></tr>
+        <tr><td>Soporte</td><td>Aparecen dudas de estudiantes, docentes y empresas.</td><td>El acompañamiento es parte del servicio.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="quote"><strong>Ejemplo:</strong> contratar una encuesta de empleabilidad cada año da una foto. La suscripción da una película: permite ver si una carrera mejoró, qué tecnología quedó rezagada y si una intervención funcionó.</div>
+
+    <h3>Qué justifica COP 650.000 / mes por sede</h3>
+    <p>Dividido en unos 30 días, son cerca de <strong>COP 21.700 al día</strong>. Para una institución, eso se paga solo si evita unas pocas horas mensuales de consolidación manual, mejora una decisión de currículo o aporta evidencia para una comunicación con empresas y entidades.</p>
+    <div class="caution"><span class="warn">Precio a validar</span> El número es una propuesta comercial. Debe contrastarse con disposición real de pago en pilotos; el piloto permite ajustar antes de fijar tarifa definitiva.</div>
+  </section>
+
+  <section id="universidad">
+    <h2>4. Valor para la universidad, instituto o incubadora</h2>
+
+    <h3>Problema que vive la institución</h3>
+    <p>La institución necesita mostrar resultados de empleabilidad, tomar decisiones de currículo y sostener una relación con empresas. Hoy esas tres tareas suelen vivir en documentos separados, con poca trazabilidad y mucho trabajo manual.</p>
+    <table>
+      <thead><tr><th>Dolor interno</th><th>Cómo lo resolvemos</th><th>Resultado visible</th></tr></thead>
+      <tbody>
+        <tr><td>La empleabilidad se mide con encuestas, percepciones o Excel.</td><td>Diagnóstico con evidencia objetiva de GitHub, stack y demanda regional.</td><td>Datos comparables por cohorte y carrera.</td></tr>
+        <tr><td>El currículo se actualiza tarde frente a la industria.</td><td>Reporte de tecnologías demandadas, tendencias y brechas.</td><td>Insumo para ajustar asignaturas y proyectos.</td></tr>
+        <tr><td>La oficina de empleabilidad no sabe quién necesita ayuda.</td><td>Alertas de estudiantes con brechas críticas o red flags.</td><td>Intervención temprana y seguimiento.</td></tr>
+        <tr><td>Los logros de estudiantes no se comunican bien.</td><td>Revista de 16 páginas y Top 10 con consentimiento.</td><td>Reputación y atracción de nuevas matrículas.</td></tr>
+        <tr><td>Las empresas piden perfiles pero no hay una señal confiable.</td><td>Reportes accionables y ranking transparente.</td><td>Relación más fácil con el sector productivo.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Quién compra dentro de la institución</h3>
+    <table>
+      <thead><tr><th>Rol</th><th>Qué le importa</th><th>Mensaje para esa persona</th></tr></thead>
+      <tbody>
+        <tr><td>Dirección académica / decanato</td><td>Resultados, calidad, reputación.</td><td>“Esto le da evidencia para decisiones de currículo y reportes de calidad.”</td></tr>
+        <tr><td>Coordinación de empleabilidad</td><td>Trabajo operativo y seguimiento.</td><td>“Esto le ahorra hojas de cálculo y le dice qué estudiante necesita apoyo.”</td></tr>
+        <tr><td>Dirección de extensión / comunicación</td><td>Historias y visibilidad.</td><td>“Esto convierte proyectos reales en contenido institucional verificable.”</td></tr>
+        <tr><td>Incubadora / programa emprendedor</td><td>Detección y seguimiento de proyectos.</td><td>“Esto alimenta su funnel de proyectos postulables con consentimiento.”</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Entregable que más valora</h3>
+    <div class="quote">“En diez minutos quiero ver: cuántos estudiantes son postulables, qué tecnologías les faltan, qué carreras mejoraron y qué proyectos podemos mostrar a las empresas.” Ese es el dashboard institucional.</div>
+  </section>
+
+  <section id="empresa">
+    <h2>5. Valor para la empresa</h2>
+
+    <h3>Problema que vive la empresa</h3>
+    <p>Una empresa que contrata talento junior recibe hojas de vida parecidas, perfiles de GitHub difíciles de interpretar y poca señal sobre criterio técnico real. El proceso de filtrado consume tiempo y termina dependiendo de entrevistas largas.</p>
+
+    <table>
+      <thead><tr><th>Dolor interno</th><th>Cómo lo resolvemos</th><th>Resultado visible</th></tr></thead>
+      <tbody>
+        <tr><td>Mucho tiempo revisando perfiles.</td><td>Diagnóstico con señales objetivas y recomendaciones.</td><td>Menos tiempo por candidato preseleccionado.</td></tr>
+        <tr><td>Dificultad para comparar candidatos de distintas instituciones.</td><td>Escala común de empleabilidad y brechas.</td><td>Comparación simple y consistente.</td></tr>
+        <tr><td>Poca conexión con talento regional.</td><td>Acceso al Top 10 y a proyectos con consentimiento.</td><td>Pipeline temprano de candidatos y proyectos.</td></tr>
+        <tr><td>Marca empleadora débil en comunidades técnicas.</td><td>Co-branding en revista, retos y alianzas.</td><td>Presencia como aliado del talento del Valle.</td></tr>
+        <tr><td>Contrataciones fallidas por falta de evidencia.</td><td>Reporte con fortalezas, red flags y tecnologías foco.</td><td>Mejor decisión de selección.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Quién compra dentro de la empresa</h3>
+    <table>
+      <thead><tr><th>Rol</th><th>Qué le importa</th><th>Mensaje para esa persona</th></tr></thead>
+      <tbody>
+        <tr><td>Dirección de talento humano</td><td>Costo de selección y calidad de contratación.</td><td>“Esto reduce ruido en el embudo y da señales antes de la entrevista.”</td></tr>
+        <tr><td>Tech lead / CTO</td><td>Calidad técnica real del candidato.</td><td>“Esto no mira solo el diploma; mira evidencia verificable de código y criterio.”</td></tr>
+        <tr><td>Marketing / reputación</td><td>Conexión con comunidad y marca.</td><td>“Esto permite aparecer como actor que impulsa talento regional, no solo como anunciante.”</td></tr>
+        <tr><td>Compras / operaciones</td><td>Precio, control y proveedor confiable.</td><td>“Es una suscripción predecible con entregables mensuales y datos bajo consentimiento.”</td></tr>
+      </tbody>
+    </table>
+
+    <div class="quote"><strong>Frase comercial para empresa:</strong> “No les vendemos candidatos. Les damos una señal temprana y verificable de talento para que su proceso de selección empiece con información, no con suposiciones.”</div>
+  </section>
+
+  <section id="entregables">
+    <h2>6. Entregables concretos por plan</h2>
+
+    <h3>Plan institucional · COP 650.000 / mes por sede</h3>
+    <table>
+      <thead><tr><th>Entregable</th><th>Frecuencia</th><th>Dueño interno</th></tr></thead>
+      <tbody>
+        <tr><td>Hasta 200 diagnósticos de estudiantes</td><td>Mensual</td><td>Coordinación de empleabilidad</td></tr>
+        <tr><td>Dashboard por carrera o cohorte</td><td>Mensual</td><td>Dirección académica</td></tr>
+        <tr><td>Reporte ejecutivo de brechas y recomendaciones</td><td>Trimestral</td><td>Decanato</td></tr>
+        <tr><td>Sesión de interpretación de resultados</td><td>Trimestral</td><td>Docentes y empleabilidad</td></tr>
+        <tr><td>Publicación de proyectos en Top 10 con consentimiento</td><td>Continua</td><td>Extensión / emprendimiento</td></tr>
+        <tr><td>Registro de consentimiento y trazabilidad</td><td>Continua</td><td>Oficina jurídica / datos</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Plan empresa · COP 650.000 / mes</h3>
+    <table>
+      <thead><tr><th>Entregable</th><th>Frecuencia</th><th>Dueño interno</th></tr></thead>
+      <tbody>
+        <tr><td>Hasta 100 evaluaciones de candidatos</td><td>Mensual</td><td>Talento humano</td></tr>
+        <tr><td>Shortlist con señales y recomendaciones</td><td>Semanal</td><td>Tech lead</td></tr>
+        <tr><td>Acceso anticipado a proyectos postulables</td><td>Mensual</td><td>Innovación / talento</td></tr>
+        <tr><td>Mención institucional en revista o campaña</td><td>Trimestral</td><td>Marketing</td></tr>
+        <tr><td>Reporte de marca y funnel de talento</td><td>Trimestral</td><td>Dirección comercial</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Alianzas · desde COP 2.500.000 / mes</h3>
+    <p>Incluye patrocinio de ediciones de la revista, categorías del Top 10, campañas de captación con instituciones, reportes de impacto y presencia en eventos regionales. Es el plan indicado para operadores, cámaras y programas que quieren incidir en toda la comunidad, no solo en una sede.</p>
+  </section>
+
+  <section id="roi">
+    <h2>7. Ejemplo ilustrativo de retorno para el cliente</h2>
+    <div class="caution"><span class="warn">Ejemplo</span> Las cifras son ilustrativas y deben reemplazarse por datos del piloto. Sirven para explicar la lógica de pago, no para prometer resultados.</div>
+
+    <h3>Universidad con 1.000 estudiantes de tecnología</h3>
+    <table>
+      <thead><tr><th>Concepto</th><th>Sin la plataforma</th><th>Con la plataforma</th></tr></thead>
+      <tbody>
+        <tr><td>Consolidación de empleabilidad</td><td>40 horas / mes en spreadsheets y reuniones.</td><td>Dashboard listo y reporte trimestral.</td></tr>
+        <tr><td>Costo interno estimado</td><td>40 h × COP 40.000 = COP 1.600.000 / mes.</td><td>Suscripción COP 650.000 / mes.</td></tr>
+        <tr><td>Decisión de currículo</td><td>Basada en percepción.</td><td>Basada en brechas medidas por cohorte.</td></tr>
+        <tr><td>Resultado cualitativo</td><td>Difícil mostrar a empresas.</td><td>Historias, proyectos y datos verificables.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Lectura:</strong> aun sin contar el impacto en matrícula ni empleabilidad, el ahorro de tiempo estimado ya supera la suscripción. El valor real aparece cuando la institución usa los datos para intervenir antes de que el estudiante egrese.</p>
+
+    <h3>Empresa que contrata 20 perfiles junior al año</h3>
+    <table>
+      <thead><tr><th>Concepto</th><th>Sin la plataforma</th><th>Con la plataforma</th></tr></thead>
+      <tbody>
+        <tr><td>Filtrado inicial</td><td>15 min por candidato, 100 candidatos = 25 h.</td><td>Señales previas y shortlist.</td></tr>
+        <tr><td>Costo interno estimado</td><td>25 h × COP 40.000 = COP 1.000.000.</td><td>Suscripción COP 650.000 / mes.</td></tr>
+        <tr><td>Entrevistas técnicas</td><td>Muchas entrevistas para descartar.</td><td>Entrevistas enfocadas en brechas reales.</td></tr>
+        <tr><td>Marca empleadora</td><td>Campaña genérica.</td><td>Presencia en comunidad con consentimiento.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Lectura:</strong> el pago se justifica si la herramienta evita unas pocas horas de filtrado o mejora una sola contratación. El beneficio adicional es llegar antes que la competencia a talento del Valle.</p>
+  </section>
+
+  <section id="objeciones">
+    <h2>8. Objeciones probables y respuestas</h2>
+    <table>
+      <thead><tr><th>Objeción</th><th>Respuesta corta</th><th>Respuesta para decir en reunión</th></tr></thead>
+      <tbody>
+        <tr><td>“Ya hacemos encuestas de empleabilidad.”</td><td>La encuesta mide percepción; nosotros medimos evidencia.</td><td>“Las encuestas ayudan, pero no muestran código, señales de GitHub ni brechas frente a demanda real. Nosotros complementamos, no reemplazamos.”</td></tr>
+        <tr><td>“Podemos usar ChatGPT gratis.”</td><td>Falta el componente regional, de consentimiento y de trazabilidad.</td><td>“La IA es una parte. El valor está en el catálogo del Valle, el reporte validado, el historial de versiones y el proceso con consentimiento.”</td></tr>
+        <tr><td>“Los estudiantes no van a pagar.”</td><td>El estudiante no es el cliente principal.</td><td>“El estudiante usa la versión gratuita. La suscripción la paga quien necesita datos y resultados: la institución o la empresa.”</td></tr>
+        <tr><td>“¿Por qué no pagar solo por un diagnóstico?”</td><td>Porque el problema cambia cada semestre.</td><td>“Un diagnóstico es una foto. La suscripción es el seguimiento: nuevas cohortes, demanda actualizada, alertas y reportes.”</td></tr>
+        <tr><td>“Es muy caro para una sede.”</td><td>El precio se valida en piloto y se compara contra horas internas.</td><td>“Podemos empezar con un piloto de 45 días y medir horas ahorradas, estudiantes intervenidos y proyectos visibles antes de hablar de tarifa definitiva.”</td></tr>
+        <tr><td>“¿Qué pasa con los datos y el consentimiento?”</td><td>Existe consentimiento explícito y RLS.</td><td>“La publicación en Top 10 solo ocurre con autorización. Los diagnósticos están protegidos por usuario y la institución recibe trazabilidad.”</td></tr>
+        <tr><td>“¿Esto reemplaza a la oficina de empleabilidad?”</td><td>No; la hace más efectiva.</td><td>“No reemplazamos personas. Les damos datos para que su trabajo sea más rápido y más preciso.”</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="piloto">
+    <h2>9. Piloto y cierre comercial</h2>
+    <p>La forma más fácil de convertir la duda en venta es un piloto concreto, con entregables y métricas claras.</p>
+
+    <h3>Piloto de 45 días para institución</h3>
+    <ol class="steps">
+      <li>Seleccionar una sede y una cohorte de hasta 100 estudiantes.</li>
+      <li>Aplicar diagnósticos con consentimiento y entregar reportes individuales.</li>
+      <li>Entregar dashboard de brechas y un reporte ejecutivo.</li>
+      <li>Publicar una edición corta de la revista con proyectos autorizados.</li>
+      <li>Medir: horas ahorradas, estudiantes intervenidos, satisfacción y disposición de pago.</li>
+    </ol>
+
+    <h3>Piloto de 45 días para empresa</h3>
+    <ol class="steps">
+      <li>Definir un rol técnico objetivo y criterios de la empresa.</li>
+      <li>Evaluar hasta 50 candidatos o perfiles referidos.</li>
+      <li>Entregar shortlist con señales, brechas y preguntas sugeridas para entrevista.</li>
+      <li>Medir: tiempo de filtrado, candidatos entrevistados y calidad percibida.</li>
+    </ol>
+
+    <div class="quote"><strong>Cierre para institución:</strong> “No le pedimos que crea en la idea. Le proponemos que la pruebe con su propia cohorte y compare el tiempo que hoy gasta con lo que recibe en 45 días.”</div>
+    <div class="quote"><strong>Cierre para empresa:</strong> “No le pedimos que cambie su proceso. Le damos una señal adicional para que su proceso actual empiece mejor informado.”</div>
+
+    <div class="hook">
+      <div class="kicker">Cierre general</div>
+      <p>Convertimos evidencia real de talento en empleabilidad medible para la institución, señales verificables para la empresa y oportunidades visibles para el estudiante.</p>
+    </div>
+
+    <div class="success"><span class="ok">Siguiente paso</span> Reemplazar los supuestos por datos del piloto: disposición de pago, horas ahorradas, tasa de finalización del diagnóstico, satisfacción del usuario y renovación estimada.</div>
+  </section>
+
+  <footer>Valmar Editorial · Valor para instituciones y empresas · Documento complementario del pitch financiero</footer>
+</div>
+</body>
+</html>

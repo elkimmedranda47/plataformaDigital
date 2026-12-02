@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pitch inversionistas — Valmar Editorial</title>
+<style>
+  :root {
+    --black: #000;
+    --ink: #1a1a1a;
+    --muted: #757575;
+    --blue: #057dbc;
+    --line: #d6d6d6;
+    --paper: #fff;
+    --soft: #f5f5f5;
+    --gold: #8a5a00;
+    --red: #b91c1c;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+  header.masthead { background: var(--black); color: #fff; padding: 28px 0 24px; margin-bottom: 28px; }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker { color: #9a9a9a; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--black); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+  h4 { font-size: 12px; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  p { margin: 9px 0; }
+  .lead { color: #d6d6d6; max-width: 820px; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { border: 1px solid #444; color: #ddd; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding: 4px 9px; }
+  nav.toc { border: 2px solid var(--black); padding: 16px 18px; margin-bottom: 20px; background: var(--soft); }
+  nav.toc strong { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 14px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 22px 24px; margin-bottom: 18px; background: var(--paper); }
+  section:target { border-color: var(--blue); border-top-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: var(--soft); border: 1px solid var(--line); padding: 1px 5px; word-break: break-word; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; overflow-x: auto; font-size: 11px; line-height: 1.55; white-space: pre-wrap; }
+  pre code { background: none; border: 0; padding: 0; }
+  .ok, .warn, .danger, .info { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .ok { color: var(--green); border-color: #86efac; background: #f0fdf4; }
+  .warn { color: var(--gold); border-color: #fcd34d; background: #fffbeb; }
+  .danger { color: var(--red); border-color: #fca5a5; background: #fef2f2; }
+  .info { color: var(--blue); border-color: #7dd3fc; background: #f0f9ff; }
+  .note { border-left: 4px solid var(--blue); background: #f0f9ff; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .caution { border-left: 4px solid var(--gold); background: #fffbeb; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .success { border-left: 4px solid var(--green); background: #f0fdf4; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .quote { border-left: 5px solid var(--blue); background: var(--soft); padding: 14px 16px; margin: 14px 0; font-size: 13px; }
+  .quote strong { color: var(--blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); padding: 14px; }
+  .card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 12px; }
+  .hook { background: var(--black); color: #fff; padding: 18px 20px; margin: 16px 0; border-left: 6px solid var(--blue); }
+  .hook .kicker { color: #9a9a9a; }
+  .hook p { font-size: 16px; font-weight: 800; margin: 6px 0 0; }
+  ol.steps { counter-reset: paso; list-style: none; padding: 0; }
+  ol.steps li { counter-increment: paso; position: relative; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--line); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before { content: counter(paso); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; background: var(--black); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  footer { border-top: 3px solid var(--black); margin-top: 32px; padding-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 760px) {
+    h1 { font-size: 28px; }
+    .wrap { padding: 0 14px 48px; }
+    section { padding: 18px 14px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { font-size: 10px; }
+    header.masthead { background: #fff; color: #000; border-bottom: 3px solid #000; }
+    .kicker, .lead, footer { color: #444; }
+    section, nav.toc { border-color: #999; }
+    nav.toc { display: none; }
+    pre, .quote, .hook { background: #f5f5f5; color: #000; white-space: pre-wrap; }
+    .hook { border: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Pitch para inversionistas</div>
+    <h1>De evidencia real a empleabilidad, visibilidad y comunidad</h1>
+    <p class="lead">Documento de trabajo con análisis del producto, respuestas al comité de inversión, guion para cinco integrantes, versión individual y consigna para el análisis financiero en la reunión.</p>
+    <div class="meta">
+      <span>Fecha: 27 nov 2026</span>
+      <span>Equipo: 5 integrantes</span>
+      <span>Formato: pitch de 3 a 5 minutos</span>
+      <span>Estado: propuesta a validar</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#analisis">1. Análisis del producto</a>
+    <a href="#preguntas">2. Preguntas del inversionista</a>
+    <a href="#pitch">3. Pitch central repetible</a>
+    <a href="#equipo">4. Equipo y guion por integrante</a>
+    <a href="#individual">5. Si lo presenta una sola persona</a>
+    <a href="#financiero">6. Modelo financiero y retorno</a>
+    <a href="#agentefinanciero">7. Consigna para el agente financiero</a>
+    <a href="#cierre">8. Cierre y frase gancho</a>
+  </nav>
+
+  <section id="analisis">
+    <h2>1. Análisis del producto</h2>
+    <p><strong>Valmar Editorial</strong> es una plataforma regional que convierte evidencia real de talento —GitHub, stack, descripción, captura y consentimiento— en un diagnóstico accionable de empleabilidad; conecta ese resultado con un ranking de proyectos del Valle y con una revista editorial curada con IA y supervisión humana.</p>
+    <div class="grid">
+      <div class="card"><strong>Diagnóstico</strong><p>Mide 55% stack frente a demanda regional, 25% señales verificables de GitHub y 20% captura e inglés, con umbral de postulación de 75 puntos.</p></div>
+      <div class="card"><strong>Curación editorial</strong><p>Extrae DOCX/ODT/Markdown, genera versiones inmutables, permite editar y aprobar, y publica una revista de 16 páginas.</p></div>
+      <div class="card"><strong>Top 10 Emprendiendo</strong><p>Ranking semanal con likes, estrellas y comentarios, con consentimiento explícito bajo Ley 1581.</p></div>
+      <div class="card"><strong>Arquitectura</strong><p>Next.js, Supabase, Storage y servidores MCP separados para curación y diagnóstico, con salidas validadas y trazables.</p></div>
+    </div>
+
+    <h3>Lo que ya existe y es demostrable</h3>
+    <ul>
+      <li>Frontend funcional con rutas de diagnóstico, revista, editor, acceso y publicación.</li>
+      <li>MCP de curación operativo con extracción real y prompt versionado <code>curacion-v1.3-contenido-completo</code>.</li>
+      <li>MCP de diagnóstico conectado a Gemini, GitHub y catálogo de 14 tecnologías con peso regional.</li>
+      <li>Persistencia en Supabase con RLS, historial de versiones, auditoría de consentimiento y vista de ranking.</li>
+      <li>Publicación vigente con 39.765 caracteres y 16 páginas de contenido completo.</li>
+    </ul>
+
+    <h3>Lectura estratégica</h3>
+    <table>
+      <thead><tr><th>Dimensión</th><th>Análisis</th><th>Mensaje para el inversionista</th></tr></thead>
+      <tbody>
+        <tr><td>Problema</td><td>La formación técnica se queda atrás de la ingeniería agéntica y el estudiante no sabe cómo demostrar lo que sabe.</td><td>No vendemos un curso más; vendemos claridad medible sobre talento real.</td></tr>
+        <tr><td>Solución</td><td>Diagnóstico objetivo, editor de contenido y visibilidad comunitaria en una sola plataforma.</td><td>Cerramos el ciclo: medir, contar y conectar.</td></tr>
+        <tr><td>Diferenciación</td><td>Evidencia verificable, foco Valle, trazabilidad editorial y arquitectura MCP auditable.</td><td>Es difícil copiar la combinación de datos locales, criterio editorial y confianza institucional.</td></tr>
+        <tr><td>Madurez</td><td>Producto funcional en local con flujos reales; falta despliegue, métricas comerciales y validación de precios.</td><td>Ya hay producto; pedimos capital para convertirlo en operación repetible.</td></tr>
+        <tr><td>Riesgo principal</td><td>Adopción institucional y costo de IA por diagnóstico.</td><td>El plan de fondos ataca ambos con alianzas B2B y control de costos por modelo.</td></tr>
+      </tbody>
+    </table>
+    <div class="quote"><strong>Hilo repetible:</strong> “Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle del Cauca.”</div>
+    <div class="note">No se usa el rol <code>CIO</code> de forma literal. Se sustituye por <strong>Producto e IA</strong> para evitar duplicar Finanzas y Ventas y para hablar el lenguaje que el inversionista espera: CEO, Finanzas, Marketing/Ventas, Producto y Comunidad.</div>
+  </section>
+
+  <section id="preguntas">
+    <h2>2. Preguntas del inversionista</h2>
+    <table>
+      <thead><tr><th>Pregunta</th><th>Respuesta corta</th><th>Respuesta para decir en voz alta</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>¿Cuál es el problema?</td>
+          <td>Brecha entre formación y demanda tecnológica; poca evidencia objetiva de habilidades.</td>
+          <td>“En el Valle hay talento, pero no hay una forma clara y barata de demostrarlo ni de saber qué tecnologías importan hoy. Las universidades y las empresas toman decisiones con información incompleta.”</td>
+        </tr>
+        <tr>
+          <td>¿Cuál es la solución?</td>
+          <td>Plataforma que diagnostica, curación editorial y Top 10 de proyectos.</td>
+          <td>“Tomamos señales reales del estudiante, las comparamos con la demanda del Valle y devolvemos un reporte accionable. Si el talento es postulable, lo conectamos con visibilidad pública y con la revista de la región.”</td>
+        </tr>
+        <tr>
+          <td>¿Cuál es la diferenciación?</td>
+          <td>Datos locales, GitHub real, IA validada, humano en el loop y consentimiento.</td>
+          <td>“No es un test genérico. Es diagnóstico con evidencia, contenido con bitácora de versiones y publicación con consentimiento. Eso genera confianza institucional.”</td>
+        </tr>
+        <tr>
+          <td>¿Cuál es el mercado?</td>
+          <td>Universidades, institutos, empresas y emprendedores del Valle; expansión posterior a otras regiones.</td>
+          <td>“Empezamos en el Valle del Cauca: estudiantes de ingeniería y tecnología, instituciones que necesitan empleabilidad medible y empresas que buscan talento verificable. Después replicamos el modelo en otras regiones.”</td>
+        </tr>
+        <tr>
+          <td>¿Cómo ganan dinero?</td>
+          <td>Suscripciones B2B, diagnósticos premium, curación editorial y alianzas.</td>
+          <td>“El corazón es B2B: instituciones y empresas pagan por evaluaciones, reportes y visibilidad. La comunidad gratuita alimenta el embudo y la revista es el canal de confianza.”</td>
+        </tr>
+        <tr>
+          <td>¿Quiénes son y por qué ustedes?</td>
+          <td>Cinco roles complementarios: negocio, finanzas, marketing, producto e impacto.</td>
+          <td>“Somos un equipo pequeño y completo: uno marca la dirección, uno cuida el capital, uno abre mercado, uno construye el producto y uno sostiene la comunidad. Ya trabajamos sobre un sistema funcionando, no sobre una idea en papel.”</td>
+        </tr>
+        <tr>
+          <td>¿Cómo gana el inversionista?</td>
+          <td>Participación convertible, crecimiento en valor y salida futura; no dividendo fijo.</td>
+          <td>“El inversionista entra con un instrumento convertible a la siguiente ronda. Nuestro compromiso es convertir cada peso en hitos medibles: usuarios, ingresos, alianzas y datos propios. El retorno llega por apreciación de la compañía y posterior liquidez.”</td>
+        </tr>
+        <tr>
+          <td>¿Cuánto piden y para qué?</td>
+          <td>USD 40.000 para 12 meses de operación y crecimiento.</td>
+          <td>“Pedimos USD 40.000. Cuarenta por ciento para producto e IA, veinticinco para mercado y alianzas, veinte para operación y comunidad, y quince para seguridad, legal y medición.”</td>
+        </tr>
+        <tr>
+          <td>¿Qué impacto social tienen?</td>
+          <td>Comunidad y cultura emprendedora en el Valle.</td>
+          <td>“Más allá del dinero, queremos que el Valle tenga una comunidad y una cultura emprendedora donde el talento joven se vea, se mida y se conecte con oportunidades reales.”</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="pitch">
+    <h2>3. Pitch central repetible</h2>
+    <p>Esta es la versión que se repite una y otra vez, con pequeñas variaciones según quien hable. Siempre sigue el mismo orden: <strong>problema, solución, ventaja, mercado, negocio, equipo, retorno y uso de fondos</strong>.</p>
+
+    <h3>Versión de 30 segundos</h3>
+    <div class="quote">“En el Valle del Cauca hay talento técnico, pero no una forma clara de demostrarlo ni de saber qué habilidades importan hoy. Valmar Editorial convierte evidencia real —GitHub, stack y contexto— en empleabilidad medible, visibilidad editorial y comunidad emprendedora. Nos diferenciamos porque no vendemos un test genérico: usamos demanda regional, IA validada, revisión humana y consentimiento. El mercado son universidades, empresas y emprendedores del Valle. Ganamos dinero con suscripciones B2B, diagnósticos premium y alianzas. Somos cinco roles complementarios sobre un producto ya funcionando. Pedimos USD 40.000 para escalar durante doce meses y devolver confianza a los inversionistas con hitos medibles y crecimiento en valor.”</div>
+
+    <h3>Versión de 60 segundos</h3>
+    <div class="quote">“El problema es la brecha entre lo que se enseña y lo que la industria tecnológica pide en 2026. Un estudiante puede tener proyectos en GitHub y aún así no saber si su perfil es competitivo; una institución puede querer mejorar empleabilidad y no tener datos accionables. Nuestra solución toma señales reales del estudiante, las compara con un catálogo de demanda del Valle, usa IA para producir un reporte claro y, si hay consentimiento, conecta el talento con el Top 10 y con una revista editorial curada. La ventaja es la combinación: evidencia verificable, foco regional, trazabilidad de versiones y humano aprobando el contenido. Empezamos con universidades, institutos y empresas del Valle. El modelo financiero combina suscripciones institucionales, diagnósticos premium, curación editorial pagada y alianzas comerciales. El equipo tiene CEO, Finanzas, Marketing y Ventas, Producto e IA, y Comunidad. Ya construimos el producto; pedimos USD 40.000 para llevarlo de prototipo a operación repetible, con metas trimestrales y reportes claros para el inversionista.”</div>
+
+    <h3>Versión de 90 segundos</h3>
+    <div class="quote">“Hace dos años hablábamos de aprender a programar; hoy hablamos de dirigir agentes, verificar resultados y demostrar criterio. El sistema educativo del Valle no se ha movido a la misma velocidad y el estudiante paga esa diferencia. Valmar Editorial nace para cerrar esa brecha. Primero, medimos: analizamos GitHub, stack, descripción y captura frente a la demanda tecnológica regional. Segundo, contamos: convertimos el contenido en una revista de 16 páginas curada con IA y aprobada por editores humanos. Tercero, conectamos: llevamos los proyectos postulables al Top 10 con consentimiento explícito. Eso es difícil de copiar porque no es solo software; es una máquina de confianza local. El mercado inicial son instituciones y empresas del Valle que necesitan empleabilidad medible y visibilidad para su talento. La monetización viene de suscripciones B2B, diagnósticos premium, curación editorial y alianzas con operadores y universidades. Somos cinco personas con roles claros: visión, capital, mercado, producto y comunidad. Pedimos USD 40.000 para doce meses: producto, ventas, operación y cumplimiento. El inversionista gana por la apreciación de la compañía y entra a la siguiente ronda con una empresa que ya sabe medir, contar y crecer.”</div>
+
+    <div class="hook">
+      <div class="kicker">Frase que se repite al cerrar cada intervención</div>
+      <p>Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle del Cauca.</p>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <h2>4. Equipo y guion por integrante</h2>
+    <p><span class="info">Estructura recomendada</span> Cinco integrantes, sin rol <code>CIO</code> literal. Finanzas y Marketing/Ventas se hacen explícitos; Producto e IA y Comunidad completan el equipo frente al inversionista.</p>
+
+    <table>
+      <thead><tr><th>Integrante</th><th>Rol</th><th>Responsabilidad frente al inversionista</th></tr></thead>
+      <tbody>
+        <tr><td>Tú · Integrante 1</td><td>CEO / Visión y negocio</td><td>Abre, cierra, define el problema, el mercado, el equipo y la pedida.</td></tr>
+        <tr><td>Integrante 2</td><td>Finanzas</td><td>Modelo de ingresos, costos, uso de fondos, métricas y retorno.</td></tr>
+        <tr><td>Integrante 3</td><td>Marketing y Ventas</td><td>Adquisición, alianzas, embudo institucional y narrativa comercial.</td></tr>
+        <tr><td>Integrante 4</td><td>Producto e IA</td><td>Arquitectura, diferenciación técnica, calidad del diagnóstico y escalabilidad.</td></tr>
+        <tr><td>Integrante 5</td><td>Comunidad e impacto</td><td>Retención, ética, consentimiento, Top 10 y propósito regional.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Guion de reunión de 5 minutos con turnos</h3>
+    <ol class="steps">
+      <li>
+        <h4>0:00 – 0:40 · CEO</h4>
+        <p>“Buenos días. En el Valle del Cauca hay talento técnico, pero hay una brecha clara entre lo que se enseña y lo que la industria pide en la era agéntica. El estudiante no sabe cómo demostrar lo que sabe y la institución no tiene datos objetivos para ayudarlo. Valmar Editorial convierte evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle. Hoy les vamos a mostrar el problema, la solución, por qué somos diferentes, cómo ganamos dinero y qué pedimos.”</p>
+      </li>
+      <li>
+        <h4>0:40 – 1:25 · Producto e IA</h4>
+        <p>“Nuestro producto ya funciona. El diagnóstico cruza el stack del estudiante con una demanda regional de catorce tecnologías, revisa señales públicas de GitHub y usa IA con salidas validadas para entregar un reporte accionable. La curación editorial extrae documentos reales, genera versiones inmutables y permite que un editor apruebe antes de publicar una revista de dieciséis páginas. No es una demo visual: hay trazabilidad, consentimiento y una arquitectura preparada para escalar.”</p>
+      </li>
+      <li>
+        <h4>1:25 – 2:05 · Marketing y Ventas</h4>
+        <p>“El mercado inicial son universidades, institutos técnicos, empresas que contratan talento junior y emprendedores del Valle. Entramos por alianzas institucionales, no por publicidad masiva. La comunidad gratuita genera diagnósticos y proyectos; las cuentas B2B pagan por reportes, visibilidad y curación. En el primer año queremos treinta cuentas institucionales, cinco mil diagnósticos y dos alianzas ancla, una de ellas con un operador como Tigo.”</p>
+      </li>
+      <li>
+        <h4>2:05 – 2:55 · Finanzas</h4>
+        <p>“El modelo combina cuatro fuentes: suscripción institucional, diagnóstico premium, curación editorial por edición y alianzas comerciales. El margen objetivo supera el setenta por ciento porque el costo marginal de IA se mantiene controlado por versión de modelo y volumen. Pedimos USD 40.000 para doce meses: cuarenta por ciento producto e IA, veinticinco mercado, veinte operación y comunidad, quince legal, seguridad y medición. El inversionista entra mediante un instrumento convertible; no prometemos dividendos fijos, prometemos hitos verificables y crecimiento en valor para una siguiente ronda o salida.”</p>
+      </li>
+      <li>
+        <h4>2:55 – 3:35 · Comunidad e impacto</h4>
+        <p>“Nuestro propósito va más allá del dinero: queremos generar una comunidad y una cultura emprendedora en el Valle del Cauca. Cada diagnóstico es una oportunidad para que un joven entienda su camino; cada proyecto publicado es una señal de que el talento local existe. Por eso el consentimiento es explícito, el ranking es transparente y la revista da voz a historias reales de la región.”</p>
+      </li>
+      <li>
+        <h4>3:35 – 4:00 · CEO cierre</h4>
+        <p>“Somos cinco personas con roles complementarios, trabajando sobre un producto que ya demuestra el flujo completo: medir, contar y conectar. Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle del Cauca. Ya lo tenemos y queremos contar con Tigo el día de mañana. TikTok - Make Your Day.”</p>
+      </li>
+    </ol>
+
+    <h3>Lo que debe decir cada uno si el inversionista pregunta directamente</h3>
+    <table>
+      <thead><tr><th>Pregunta dirigida a</th><th>Respuesta lista</th></tr></thead>
+      <tbody>
+        <tr><td>CEO</td><td>“Nuestro foco es el Valle, pero el patrón es replicable. Primero demostramos empleabilidad medible y comunidad; después llevamos el modelo a otras regiones.”</td></tr>
+        <tr><td>Finanzas</td><td>“El primer año buscamos ingresos recurrentes de cuentas institucionales y revisamos cada diagnóstico por costo de modelo. El fondo se libera por hitos y cada trimestre mostramos ejecución versus plan.”</td></tr>
+        <tr><td>Marketing y Ventas</td><td>“No empezamos con campañas caras. Empezamos con alianzas: universidades, incubadoras, empresas y operadores. Cada alianza trae diagnósticos, contenido y proyectos al Top 10.”</td></tr>
+        <tr><td>Producto e IA</td><td>“La IA no decide sola. Hay validación esquemática, versión de prompt, historial de curaciones y aprobación humana. Eso reduce error y aumenta confianza.”</td></tr>
+        <tr><td>Comunidad e impacto</td><td>“El impacto es que un estudiante sepa qué hacer con su talento y que la región tenga historias que contar. El consentimiento y la transparencia son parte del producto, no un accesorio.”</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="individual">
+    <h2>5. Si lo presenta una sola persona</h2>
+    <p>Este es el guion continuo de 75 a 90 segundos. Mantiene el mismo orden del pitch y cierra con el gancho.</p>
+    <div class="quote">“Buenos días. Voy a presentar Valmar Editorial en cinco minutos cortos. Primero el problema: en el Valle del Cauca hay talento técnico, pero no una manera clara de demostrarlo ni de saber qué habilidades importan realmente en 2026. Segundo, la solución: una plataforma que analiza evidencia real —GitHub, stack, descripción y contexto— y devuelve un diagnóstico accionable; que convierte documentos en una revista curada con IA y revisión humana; y que lleva los mejores proyectos a un Top 10 con consentimiento explícito. Tercero, la ventaja competitiva: no es un test genérico. Tenemos foco regional, señales verificables, trazabilidad de versiones y un editor humano aprobando el contenido. Cuarto, el mercado: universidades, institutos, empresas y emprendedores del Valle, con posibilidad de replicar el modelo en otras regiones. Quinto, el negocio: suscripciones B2B, diagnósticos premium, curación editorial y alianzas. Sexto, el equipo: cinco roles complementarios —CEO, Finanzas, Marketing y Ventas, Producto e IA, y Comunidad— trabajando sobre un producto ya funcionando. Séptimo, el capital: pedimos USD 40.000 para doce meses, distribuidos entre producto, mercado, operación y cumplimiento. El inversionista gana por la apreciación de la compañía y por la disciplina de convertir cada peso en hitos medibles. Nuestro propósito va más allá del dinero: queremos generar una comunidad y una cultura emprendedora en el Valle del Cauca. Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora. Ya lo tenemos y queremos contar con Tigo el día de mañana. TikTok - Make Your Day.”</div>
+  </section>
+
+  <section id="financiero">
+    <h2>6. Modelo financiero y retorno</h2>
+    <div class="caution"><span class="warn">Supuesto de trabajo</span> Las cifras son una propuesta para discusión, no un resultado auditado. Deben validarse con el agente financiero antes de presentarlas como definitivas.</div>
+
+    <h3>Fuentes de ingreso</h3>
+    <table>
+      <thead><tr><th>Línea</th><th>Cliente</th><th>Precio sugerido</th><th>Frecuencia</th></tr></thead>
+      <tbody>
+        <tr><td>Suscripción institucional</td><td>Universidades, institutos, incubadoras</td><td>COP 650.000 / mes por sede</td><td>Mensual</td></tr>
+        <tr><td>Diagnóstico premium</td><td>Estudiante o empresa que quiere reporte detallado</td><td>COP 35.000 por diagnóstico</td><td>Transacción</td></tr>
+        <tr><td>Curación editorial</td><td>Empresa o institución que quiere una edición de 16 páginas</td><td>COP 1.200.000 por edición</td><td>Transacción</td></tr>
+        <tr><td>Alianzas comerciales</td><td>Operadores, marcas, cámaras y programas regionales</td><td>Desde COP 2.500.000 / mes</td><td>Mensual</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Economía unitaria objetivo</h3>
+    <table>
+      <thead><tr><th>Métrica</th><th>Meta del primer año</th><th>Comentario</th></tr></thead>
+      <tbody>
+        <tr><td>Margen bruto</td><td>70% a 80%</td><td>El costo variable principal es inferencia de IA y Storage.</td></tr>
+        <tr><td>Costo por diagnóstico</td><td>COP 120 a 250</td><td>Depende de modelo, longitud del prompt y número de señales GitHub.</td></tr>
+        <tr><td>CAC B2B por alianza</td><td>COP 350.000</td><td>Se reduce al entrar por universidades e incubadoras.</td></tr>
+        <tr><td>LTV de cuenta institucional</td><td>COP 3.900.000 a 12 meses</td><td>Seis meses de suscripción con retención conservadora.</td></tr>
+        <tr><td>MRR objetivo mes 12</td><td>COP 12.000.000</td><td>30 cuentas institucionales más alianzas.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Uso de los USD 40.000</h3>
+    <table>
+      <thead><tr><th>Rubro</th><th>Porcentaje</th><th>Qué financia</th></tr></thead>
+      <tbody>
+        <tr><td>Producto e IA</td><td>40%</td><td>Despliegue, observabilidad, costos de inferencia, calidad del diagnóstico y estabilidad del visor.</td></tr>
+        <tr><td>Marketing y Ventas</td><td>25%</td><td>Material comercial, alianzas, eventos regionales y embudo institucional.</td></tr>
+        <tr><td>Operación y comunidad</td><td>20%</td><td>Moderación del Top 10, soporte a instituciones y producción de contenido editorial.</td></tr>
+        <tr><td>Legal, seguridad y medición</td><td>15%</td><td>Habeas Data, términos, auditoría mínima y dashboard de métricas para inversionistas.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Cómo gana y se paga al inversionista</h3>
+    <p><span class="ok">Instrumento</span> SAFE o nota convertible a la siguiente ronda, con participación a negociar según valoración.</p>
+    <p><span class="info">Mecanismo de retorno</span> No prometemos dividendo fijo en etapa temprana. El retorno se construye por crecimiento en valor de la compañía y se materializa en una siguiente ronda, adquisición o distribución futura de utilidades cuando el flujo de caja lo permita.</p>
+    <p><span class="warn">Compromiso de seguimiento</span> Reporte mensual de MRR, diagnósticos, cuentas activas, costo por diagnóstico y ejecución del presupuesto; revisión trimestral de hitos con el inversionista.</p>
+
+    <h3>Hitos para los primeros 12 meses</h3>
+    <ol class="steps">
+      <li>Mes 3: despliegue en producción y 10 instituciones en piloto.</li>
+      <li>Mes 6: 2.000 diagnósticos, 100 proyectos con consentimiento y primeras 10 cuentas de pago.</li>
+      <li>Mes 9: una alianza ancla regional y 20 cuentas institucionales activas.</li>
+      <li>Mes 12: 30 cuentas, MRR objetivo de COP 12.000.000 y reporte financiero listo para ronda semilla.</li>
+    </ol>
+  </section>
+
+  <section id="agentefinanciero">
+    <h2>7. Consigna para el agente financiero en la reunión</h2>
+    <p>Usa este texto en la reunión cuando quieras que el agente analice el proyecto sin que improvise el pitch. Pide análisis, supuestos, preguntas y recomendaciones.</p>
+    <pre><code>Actúa como analista financiero de una startup tecnológica regional.
+Analiza el producto Valmar Editorial con estas características:
+
+- Plataforma de diagnóstico de empleabilidad con GitHub, stack, demanda regional, captura y consentimiento.
+- Revista editorial de 16 páginas con curación por IA, versiones inmutables y aprobación humana.
+- Top 10 de proyectos con ranking semanal, likes, estrellas, comentarios y consentimiento bajo Ley 1581.
+- Arquitectura Next.js, Supabase, Storage y servidores MCP separados.
+- Estado actual: producto funcional en local, pendiente de despliegue y validación comercial.
+- Ingresos propuestos: suscripción institucional COP 650.000/mes, diagnóstico premium COP 35.000, curación COP 1.200.000/edición, alianzas desde COP 2.500.000/mes.
+- Solicitud propuesta: USD 40.000 para 12 meses.
+- Uso propuesto: 40% producto e IA, 25% marketing y ventas, 20% operación y comunidad, 15% legal, seguridad y medición.
+
+Responde únicamente:
+1. Riesgos financieros del modelo.
+2. Supuestos que debemos validar antes de presentar cifras.
+3. Coherencia del uso de fondos con la etapa del producto.
+4. Métricas que el inversionista debería exigir cada mes.
+5. Preguntas difíciles que probablemente hará el inversionista.
+6. Tres escenarios: conservador, base y agresivo a 12 meses.
+7. Recomendación final sobre cuánto pedir y qué hitos comprometer.
+
+No elabores el pitch. No reescribas el guion. Solo entrega análisis financiero, supuestos, riesgos y recomendaciones.</code></pre>
+    <div class="note">Si el agente responde con un pitch, repite: “No pitch. Análisis financiero y preguntas difíciles únicamente.”</div>
+  </section>
+
+  <section id="cierre">
+    <h2>8. Cierre y frase gancho</h2>
+    <h3>Propósito</h3>
+    <p>Lo que trasciende más allá del dinero es generar una comunidad y una cultura emprendedora en el Valle del Cauca. El negocio financia el propósito; el propósito da sentido al negocio.</p>
+
+    <h3>Cierre oficial del equipo</h3>
+    <div class="quote">“No estamos pidiendo dinero para una idea. Estamos pidiendo capital para escalar una plataforma que ya mide talento, cuenta historias y conecta proyectos. Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle del Cauca.”</div>
+
+    <div class="hook">
+      <div class="kicker">Gancho final · decirlo siempre al cerrar</div>
+      <p>Ya lo tenemos y queremos contar con Tigo el día de mañana.<br />TikTok - Make Your Day.</p>
+    </div>
+
+    <div class="success"><span class="ok">Regla de oro</span> Repite el hilo completa en cada respuesta: problema → solución → ventaja → mercado → negocio → equipo → retorno → uso de fondos. Si se pierden, vuelven a la frase: “Convertimos evidencia real de talento en empleabilidad medible, visibilidad editorial y comunidad emprendedora en el Valle del Cauca.”</div>
+  </section>
+
+  <footer>Valmar Editorial · Pitch inversionistas · Documento de entrenamiento para reunión con inversionistas</footer>
+</div>
+</body>
+</html>

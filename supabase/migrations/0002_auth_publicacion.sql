@@ -1,5 +1,5 @@
 -- =====================================================================
--- Talento Tech Valle — migración 0002
+-- Valmar Editorial — migración 0002
 -- Perfiles automáticos, vista Top 10 enriquecida y publicación inicial
 -- =====================================================================
 

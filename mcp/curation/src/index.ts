@@ -77,7 +77,7 @@ async function resolverArchivo(args: ArchivoInput) {
 
 function systemPrompt(): string {
   return [
-    "Eres el editor senior de Revista Tech Valle, una revista tecnológica universitaria.",
+    "Eres el editor senior de Valmar Editorial, una revista tecnológica universitaria.",
     "Corrige ortografía y gramática en español neutro, mejora la redacción y el formato Markdown",
     "sin inventar datos, cifras ni citas. Conserva el tono y las ideas del autor.",
     "Devuelve ÚNICAMENTE un objeto JSON válido con esta forma exacta:",

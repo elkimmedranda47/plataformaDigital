@@ -35,7 +35,7 @@ export default function Header() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-bold tracking-wider text-base lg:text-lg font-display uppercase">Talento Tech Valle</h1>
+              <h1 className="font-bold tracking-wider text-base lg:text-lg font-display uppercase">Valmar Editorial</h1>
               <span className="text-[10px] font-semibold px-2 py-0.5 border border-white/30 text-white/70">
                 ED. 45 · NOV 2026
               </span>

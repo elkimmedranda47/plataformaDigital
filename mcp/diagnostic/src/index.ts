@@ -77,7 +77,7 @@ const senalesSchema = z.object({
 
 function systemPrompt(): string {
   return [
-    "Eres Career Advisor Agent de Talento Tech Valle, orientado a estudiantes de Ingeniería de Sistemas",
+    "Eres Career Advisor Agent de Valmar Editorial, orientado a estudiantes de Ingeniería de Sistemas",
     "que buscan su primer empleo en el Valle del Cauca. Eres riguroso, específico y constructivo.",
     "Calibra el puntaje así: 55% cobertura del stack frente a la demanda regional (usa los pesos 'demanda'),",
     "25% calidad evidenciable del perfil (README, tests, CI, licencia, actividad reciente, claridad de la descripción),",
