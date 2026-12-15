@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Informe — Flujo del diagnóstico | Valmar Editorial</title>
+<style>
+  :root {
+    --black: #000;
+    --ink: #1a1a1a;
+    --muted: #757575;
+    --blue: #057dbc;
+    --line: #d6d6d6;
+    --paper: #fff;
+    --soft: #f5f5f5;
+    --gold: #8a5a00;
+    --red: #b91c1c;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+  header.masthead { background: var(--black); color: #fff; padding: 28px 0 24px; margin-bottom: 28px; }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker { color: #9a9a9a; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--black); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 9px 0; }
+  .lead { color: #d6d6d6; max-width: 860px; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { border: 1px solid #444; color: #ddd; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding: 4px 9px; }
+  nav.toc { border: 2px solid var(--black); padding: 16px 18px; margin-bottom: 20px; background: var(--soft); }
+  nav.toc strong { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 14px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 22px 24px; margin-bottom: 18px; background: var(--paper); }
+  section:target { border-color: var(--blue); border-top-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: var(--soft); border: 1px solid var(--line); padding: 1px 5px; word-break: break-word; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; overflow-x: auto; font-size: 11px; line-height: 1.55; }
+  pre code { background: none; border: 0; padding: 0; }
+  .ok, .warn, .danger, .info { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .ok { color: var(--green); border-color: #86efac; background: #f0fdf4; }
+  .warn { color: var(--gold); border-color: #fcd34d; background: #fffbeb; }
+  .danger { color: var(--red); border-color: #fca5a5; background: #fef2f2; }
+  .info { color: var(--blue); border-color: #7dd3fc; background: #f0f9ff; }
+  .note { border-left: 4px solid var(--blue); background: #f0f9ff; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .caution { border-left: 4px solid var(--gold); background: #fffbeb; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .dangerbox { border-left: 4px solid var(--red); background: #fef2f2; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); padding: 14px; }
+  .card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 12px; }
+  ol.steps { counter-reset: paso; list-style: none; padding: 0; margin: 12px 0; }
+  ol.steps li { counter-increment: paso; position: relative; padding: 12px 0 12px 48px; border-bottom: 1px solid var(--line); }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before { content: counter(paso); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; background: var(--black); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  footer { border-top: 3px solid var(--black); margin-top: 32px; padding-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 760px) { h1 { font-size: 28px; } .wrap { padding: 0 14px 48px; } section { padding: 18px 14px; } table { display: block; overflow-x: auto; } }
+  @media print { body { font-size: 10px; } header.masthead { background: #fff; color: #000; border-bottom: 3px solid #000; } .kicker, .lead, footer { color: #444; } section, nav.toc { border-color: #999; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Informe técnico (solo lectura)</div>
+    <h1>Cómo se genera el diagnóstico de empleabilidad</h1>
+    <p class="lead">Trazabilidad del flujo <code>/diagnostico</code>: qué datos captura la UI, qué valida la API, qué lee realmente de GitHub, qué recibe el modelo, qué se guarda en base de datos y de dónde puede salir un mensaje como “ausencia de pruebas automatizadas”.</p>
+    <div class="meta">
+      <span>15 dic 2026</span>
+      <span>Sin cambios de código</span>
+      <span>Ruta analizada: /diagnostico</span>
+      <span>Modelo por defecto: gpt-4o-mini</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#respuesta">Respuesta directa</a>
+    <a href="#flujo">Flujo completo</a>
+    <a href="#datos">Datos que viajan</a>
+    <a href="#github">Qué lee de GitHub</a>
+    <a href="#modelo">Prompt y scoring</a>
+    <a href="#tests">Por qué marcó “sin pruebas”</a>
+    <a href="#archivos">Archivos y rutas</a>
+    <a href="#limites">Límites observados</a>
+  </nav>
+
+  <section id="respuesta">
+    <h2>Respuesta directa</h2>
+    <div class="dangerbox">
+      <strong>El sistema no lee el contenido del README ni el código del repositorio para verificar pruebas.</strong>
+      Solo consulta la API de GitHub (metadatos, lenguajes y el <em>listado de archivos/carpetas de la raíz</em>) y calcula una señal booleana <code>tiene_tests</code>. Si las pruebas están documentadas en el README o dentro de carpetas internas (por ejemplo <code>src/test/java</code> en un proyecto Java/Spring), el detector no las ve y marca <code>tiene_tests = false</code>.
+    </div>
+    <div class="grid">
+      <div class="card"><strong>¿Lee el README?</strong><p>No su contenido. Solo detecta si existe un archivo cuyo nombre empieza por <code>readme</code> en la raíz.</p></div>
+      <div class="card"><strong>¿Lee el código?</strong><p>No. No clona el repo ni inspecciona archivos fuente.</p></div>
+      <div class="card"><strong>¿Ejecuta tests?</strong><p>No. No ejecuta Maven/Gradle/JUnit ni ningún runner.</p></div>
+      <div class="card"><strong>¿Quién redacta el texto?</strong><p>El LLM (modelo configurado) genera <code>resumen</code>, <code>fortalezas</code>, <code>red_flags</code> y <code>recomendaciones</code>.</p></div>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <h2>Flujo completo</h2>
+    <ol class="steps">
+      <li><strong>UI <code>/diagnostico</code>.</strong> <code>app/diagnostico/page.tsx</code> renderiza <code>DiagnosticForm</code>. El formulario recoge nombre, título, GitHub, nivel de inglés, descripción, stack (separado por comas), captura opcional y consentimiento; luego hace <code>POST /api/diagnostic/analyze</code> y muestra la respuesta. <span class="info">UI</span><br><code>app/diagnostico/page.tsx:7</code> · <code>components/diagnostic/DiagnosticForm.tsx:12-23,78-119,206-291</code></li>
+      <li><strong>API de diagnóstico.</strong> Valida sesión, URL GitHub, descripción mínima (20 chars) y stack. Si hay captura, la decodifica (data URL base64, máx. 10 MB), la sube al bucket privado <code>capturas</code> y crea una URL firmada por 600 segundos. <span class="info">BFF</span><br><code>app/api/diagnostic/analyze/route.ts:25-54</code> · <code>lib/auth.ts:19-37</code></li>
+      <li><strong>Llamada al MCP.</strong> La API invoca el tool <code>analizar_empleabilidad</code> del servidor MCP de diagnóstico por Streamable HTTP. La respuesta se valida con Zod antes de usarse. <span class="info">MCP client</span><br><code>app/api/diagnostic/analyze/route.ts:56-67</code> · <code>lib/mcp-client.ts:16-83</code> · <code>lib/api-types.ts:39-67</code></li>
+      <li><strong>Servidor MCP de diagnóstico.</strong> Carga el catálogo de demanda regional, consulta señales de GitHub, descarga la captura (si existe) y arma el prompt para el LLM. Devuelve el reporte, metadatos y <code>github_signals</code>. <span class="info">MCP server</span><br><code>mcp/diagnostic/src/index.ts:146-215</code></li>
+      <li><strong>Lectura de GitHub.</strong> Solo usa GitHub REST API: <code>/repos/{owner}/{repo}</code>, <code>/languages</code> y <code>/contents</code> (raíz). No clona, no lee archivos, no ejecuta pruebas. <span class="warn">Limitado</span><br><code>mcp/diagnostic/src/github.ts:35-77</code></li>
+      <li><strong>Modelo LLM.</strong> Recibe system prompt + datos del estudiante + JSON de señales GitHub + JSON de demanda + indicador de captura. Pide respuesta JSON estricta. <span class="info">LLM</span><br><code>mcp/diagnostic/src/index.ts:69-86,182-201</code> · <code>mcp/shared/src/llm.ts:23-63</code></li>
+      <li><strong>Persistencia y respuesta.</strong> La API guarda el reporte en <code>diagnosticos</code> (incluye JSON completo, <code>red_flags</code>, <code>tecnologias_foco</code>, modelo y versión de prompt). Si es postulable y hay consentimiento, crea <code>proyectos</code>. La UI renderiza la respuesta devuelta. <span class="ok">Persistido</span><br><code>app/api/diagnostic/analyze/route.ts:69-113</code> · <code>supabase/migrations/0001_initial_schema.sql:149-167,321-325,364</code></li>
+    </ol>
+  </section>
+
+  <section id="datos">
+    <h2>Datos que viajan</h2>
+    <table>
+      <thead><tr><th>Dato</th><th>Origen</th><th>A dónde llega</th><th>Uso real</th></tr></thead>
+      <tbody>
+        <tr><td><code>github</code> / <code>github_url</code></td><td>Formulario</td><td>API → MCP → GitHub API</td><td>Se parsea owner/repo y se consultan metadata/lenguajes/contenido raíz. <code>analyze/route.ts:28-30,60</code> · <code>github.ts:36-49</code></td></tr>
+        <tr><td><code>descripcion</code></td><td>Formulario</td><td>API → MCP → LLM</td><td>Se valida longitud y se incluye en el prompt como “Descripción del proyecto”. <code>analyze/route.ts:31-33,61</code> · <code>index.ts:187</code></td></tr>
+        <tr><td><code>stack[]</code></td><td>Formulario (coma-separado)</td><td>API → MCP → LLM</td><td>Se recorta a 30 items y se envía como “Stack declarado”. <code>DiagnosticForm.tsx:81-85</code> · <code>analyze/route.ts:34-36,62</code> · <code>index.ts:186</code></td></tr>
+        <tr><td><code>nivelIngles</code></td><td>Formulario</td><td>API → MCP → LLM</td><td>Se envía como señal (20% del score junto con captura). <code>index.ts:75,184</code></td></tr>
+        <tr><td><code>screenshotDataUrl</code></td><td>Archivo local (opcional)</td><td>UI → API (Storage) → MCP → LLM</td><td>Se guarda en bucket privado, se firma URL y el MCP la descarga como imagen <code>image_url</code> para el modelo. <code>DiagnosticForm.tsx:67-76</code> · <code>analyze/route.ts:41-54</code> · <code>index.ts:94-105,180,200</code> · <code>shared/llm.ts:30-34</code></td></tr>
+        <tr><td><code>nombre</code> / <code>tituloProyecto</code></td><td>Formulario</td><td>API/MCP/UI</td><td>Nombre entra al prompt; título se usa para publicar proyecto/splash local. <code>index.ts:183</code> · <code>DiagnosticForm.tsx:111-118</code></td></tr>
+        <tr><td>Demanda regional</td><td>Código local</td><td>MCP → LLM</td><td>Catálogo fijo “valle” con pesos de demanda. <code>mcp/diagnostic/src/demanda.ts:8-29</code></td></tr>
+        <tr><td>README / código / tests</td><td>GitHub</td><td><span class="danger">No viaja</span></td><td>No se descarga contenido del repo. Solo señales de la raíz.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="github">
+    <h2>Qué lee de GitHub exactamente</h2>
+    <p>Implementación: <code>mcp/diagnostic/src/github.ts</code>.</p>
+    <table>
+      <thead><tr><th>Señal</th><th>Cómo se calcula</th><th>Consecuencia</th></tr></thead>
+      <tbody>
+        <tr><td><code>repo, stars, forks, ultimo_push, descripcion</code></td><td><code>GET /repos/{owner}/{repo}</code></td><td>Actividad/metadata visible. No lee commits ni código.</td></tr>
+        <tr><td><code>lenguajes</code></td><td><code>GET /repos/{owner}/{repo}/languages</code></td><td>Lenguajes detectados por GitHub.</td></tr>
+        <tr><td><code>tiene_readme</code></td><td>Nombre en raíz que empieza por <code>readme</code>.</td><td>Solo existencia del archivo, no su contenido.</td></tr>
+        <tr><td><code>tiene_tests</code></td><td>Carpeta raíz en <code>test</code>, <code>tests</code>, <code>__tests__</code>, <code>spec</code>, <code>e2e</code> <strong>o</strong> archivo raíz que coincide con <code>^(jest|vitest|pytest|rspec|playwright)\.</code></td><td><span class="danger">No detecta tests dentro de subcarpetas</span> como <code>src/test/java</code>.</td></tr>
+        <tr><td><code>tiene_ci</code></td><td>Nombre raíz: <code>.github</code>, <code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, <code>azure-pipelines.yml</code>.</td><td>Detecta presencia superficial de CI.</td></tr>
+        <tr><td><code>tiene_licencia</code></td><td>Nombre raíz que empieza por <code>license</code>/<code>licence</code>.</td><td>Solo existencia.</td></tr>
+      </tbody>
+    </table>
+    <pre><code>// github.ts (resumen)
+const [info, lenguajes, contenido] = await Promise.all([
+  getJson(`${base}`),
+  getJson(`${base}/languages`),
+  getJson(`${base}/contents`), // SOLO RAÍZ
+]);
+const nombres = (contenido ?? []).map((entry) => entry.name.toLowerCase());
+const tieneTests =
+  nombres.some((n) => CARPETAS_TEST.includes(n)) ||
+  nombres.some((n) => /^(jest|vitest|pytest|rspec|playwright)\./.test(n));</code></pre>
+    <p class="note">Si la API de GitHub falla o la URL no es parseable, <code>obtenerSenalesGitHub</code> devuelve <code>null</code> y el análisis continúa con <code>github_signals = null</code> (<code>github.ts:74-76</code>, <code>index.ts:179</code>).</p>
+  </section>
+
+  <section id="modelo">
+    <h2>Prompt y scoring</h2>
+    <p>El texto del diagnóstico lo redacta el LLM. El servidor MCP le da instrucciones y contexto; la API/UI no escriben esos textos.</p>
+    <table>
+      <thead><tr><th>Componente</th><th>Valor / regla</th><th>Ruta</th></tr></thead>
+      <tbody>
+        <tr><td>Modelo</td><td><code>process.env.DIAGNOSTICO_MODEL ?? "gpt-4o-mini"</code></td><td><code>mcp/diagnostic/src/index.ts:12</code></td></tr>
+        <tr><td>Versión de prompt</td><td><code>diagnostico-v1.0</code></td><td><code>mcp/diagnostic/src/index.ts:11</code></td></tr>
+        <tr><td>Scoring</td><td>55% cobertura stack vs demanda regional; 25% calidad evidenciable del perfil (README, tests, CI, licencia, actividad, claridad); 20% captura + inglés. Resta 3–10 por red flag confirmada.</td><td><code>mcp/diagnostic/src/index.ts:74-76</code></td></tr>
+        <tr><td>Regla de red flags</td><td>“red_flags son problemas urgentes y verificables; si no hay evidencia suficiente, no los inventes”.</td><td><code>mcp/diagnostic/src/index.ts:83</code></td></tr>
+        <tr><td>Formato</td><td>JSON estricto con <code>puntaje, nivel, resumen, tecnologias_foco, red_flags, fortalezas, recomendaciones</code>.</td><td><code>mcp/diagnostic/src/index.ts:77-82</code> · <code>shared/llm.ts:39-45</code></td></tr>
+        <tr><td>Demanda Valle</td><td>Favorece TypeScript/React/Node/SQL/Python; Java/Spring tiene demanda 48 (media). Incluye “Testing automatizado” demanda 66.</td><td><code>mcp/diagnostic/src/demanda.ts:8-25</code></td></tr>
+        <tr><td>Umbral Top 10</td><td><code>puntaje &gt;= 75</code> marca <code>postulable_top10</code>.</td><td><code>mcp/diagnostic/src/index.ts:13,208</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <h2>Por qué pudo marcar “ausencia de pruebas automatizadas”</h2>
+    <p class="caution">El mensaje citado no aparece hardcodeado en el código fuente; es consistente con una salida generada por el LLM a partir de las señales disponibles.</p>
+    <table>
+      <thead><tr><th>Causa probable</th><th>Evidencia en código</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>El README menciona tests, pero el sistema no lee el README.</strong></td>
+          <td><code>github.ts</code> solo mira nombres en raíz (<code>name.startsWith("readme")</code>) y nunca descarga el contenido del archivo. <code>github.ts:45-49,63</code></td>
+        </tr>
+        <tr>
+          <td><strong>Los tests existen, pero no en la raíz.</strong></td>
+          <td>El detector solo reconoce carpetas raíz <code>test/tests/__tests__/spec/e2e</code> o archivos raíz tipo <code>jest/vitest/pytest/rspec/playwright.*</code>. Un proyecto Java/Spring típico usa <code>src/test/java/...</code>, que no aparece en <code>/contents</code> de raíz como carpeta <code>test</code>. <code>github.ts:32-34,56-59</code></td>
+        </tr>
+        <tr>
+          <td><strong>El modelo recibió <code>tiene_tests=false</code>.</strong></td>
+          <td>El MCP envía <code>Señales objetivas de GitHub: ${JSON.stringify(senales)}</code> al prompt. <code>index.ts:188-189</code></td>
+        </tr>
+        <tr>
+          <td><strong>El modelo convirtió esa señal en red flag.</strong></td>
+          <td>El prompt pide red flags verificables y penaliza calidad evidenciable (incluye tests). La UI renderiza <code>reporte.red_flags</code> directamente. <code>index.ts:75-84</code> · <code>DiagnosticForm.tsx:243</code></td>
+        </tr>
+        <tr>
+          <td><strong>También influyó el desalineamiento de stack.</strong></td>
+          <td>El scoring pesa 55% la cobertura frente a demanda regional; el catálogo prioriza TS/React/Node y asigna demanda media/baja relativa a Java/Spring. <code>index.ts:74</code> · <code>demanda.ts:9-22</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">La UI también expone la señal cruda: <code>Tiene tests: Sí/No</code> (<code>components/diagnostic/DiagnosticForm.tsx:274-276</code>). Si ahí aparece “No”, el origen está en la detección de raíz de GitHub, no en una lectura del README.</p>
+  </section>
+
+  <section id="archivos">
+    <h2>Archivos y rutas que intervienen</h2>
+    <table>
+      <thead><tr><th>Ruta</th><th>Rol</th><th>Puntos clave</th></tr></thead>
+      <tbody>
+        <tr><td><code>app/diagnostico/page.tsx</code></td><td>Pantalla</td><td>Monta el formulario. <code>:7</code></td></tr>
+        <tr><td><code>components/diagnostic/DiagnosticForm.tsx</code></td><td>UI cliente</td><td>Estado/formato de datos (<code>:12-23</code>), captura a data URL (<code>:67-76</code>), POST (<code>:88-103</code>), render de reporte y señales (<code>:206-291</code>).</td></tr>
+        <tr><td><code>app/api/diagnostic/analyze/route.ts</code></td><td>API Next.js</td><td>Auth/validación (<code>:25-36</code>), carga captura a Storage + signed URL (<code>:41-54</code>), llamada MCP (<code>:56-67</code>), insert diagnóstico/proyecto (<code>:69-107</code>).</td></tr>
+        <tr><td><code>lib/auth.ts</code></td><td>Autenticación</td><td><code>requireUser()</code> exige sesión; devuelve 401/403. <code>:19-37</code></td></tr>
+        <tr><td><code>lib/mcp-client.ts</code></td><td>Cliente MCP</td><td>Resuelve <code>MCP_DIAGNOSTICO_URL</code> (<code>:16-21</code>), conexión Streamable HTTP (<code>:23-43</code>), <code>callTool</code> con timeout 240s y validación Zod (<code>:50-83</code>).</td></tr>
+        <tr><td><code>lib/api-types.ts</code></td><td>Contrato</td><td><code>ReporteToolResponseSchema</code> valida la salida del tool. <code>:39-67</code></td></tr>
+        <tr><td><code>mcp/diagnostic/src/index.ts</code></td><td>MCP diagnóstico</td><td>Modelo/prompt/umbral (<code>:11-13,69-86</code>), normalización (<code>:26-67</code>), descarga captura (<code>:94-105</code>), tool <code>analizar_empleabilidad</code> (<code>:146-215</code>), server HTTP <code>/mcp</code> puerto 3002 (<code>:219-245</code>).</td></tr>
+        <tr><td><code>mcp/diagnostic/src/github.ts</code></td><td>Señales GitHub</td><td>API GitHub, solo raíz, cálculo de <code>tiene_readme/tests/ci/licencia</code>. <code>:35-77</code></td></tr>
+        <tr><td><code>mcp/diagnostic/src/demanda.ts</code></td><td>Contexto de mercado</td><td>Catálogo fijo de demanda Valle. <code>:8-29</code></td></tr>
+        <tr><td><code>mcp/shared/src/llm.ts</code></td><td>LLM</td><td>Arma mensajes multimodales y exige JSON. <code>:23-63</code></td></tr>
+        <tr><td><code>mcp/shared/src/http.ts</code></td><td>Descarga segura</td><td>Solo HTTPS, allowlist opcional <code>MCP_ALLOWED_HOSTS</code>, timeout 20s. <code>:11-37</code></td></tr>
+        <tr><td><code>supabase/migrations/0001_initial_schema.sql</code></td><td>BD/Storage</td><td>Tabla <code>diagnosticos</code> (<code>:149-167</code>), relación con <code>proyectos</code> (<code>:175-199</code>), RLS privada (<code>:321-325</code>), bucket <code>capturas</code> (<code>:364</code>).</td></tr>
+        <tr><td><code>mcp/diagnostic/.env.example</code></td><td>Config MCP</td><td>Puerto, <code>OPENAI_*</code>, <code>DIAGNOSTICO_MODEL</code>, <code>GITHUB_TOKEN</code>, <code>MCP_ALLOWED_HOSTS</code>.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="limites">
+    <h2>Límites observados</h2>
+    <ul>
+      <li>No hay lectura del cuerpo del README; solo se detecta su existencia por nombre.</li>
+      <li>No hay clonación del repositorio ni análisis estático de código.</li>
+      <li>No hay ejecución de pruebas ni parseo de reportes de cobertura.</li>
+      <li>La detección de tests es heurística y solo mira la raíz del repo.</li>
+      <li>Si GitHub falla, el análisis puede seguir sin señales (<code>github_signals=null</code>).</li>
+      <li>El diagnóstico depende del modelo LLM configurado; el código controla esquema y normalización, no la redacción semántica final.</li>
+      <li>La demanda regional usada por el prompt es un catálogo fijo en código (<code>demanda.ts</code>), no una consulta en tiempo real.</li>
+    </ul>
+    <p class="caution">Conclusión práctica: para que el sistema detecte pruebas hoy, debe ver evidencia en la raíz (carpeta <code>tests/</code> o archivo tipo <code>jest.config.*</code>, etc.). Una mención en README o tests bajo <code>src/test/java</code> no cuenta para la señal automática actual.</p>
+  </section>
+
+  <footer>Valmar Editorial · Informe técnico de flujo · Generado por inspección de código local · Sin cambios de código</footer>
+</div>
+</body>
+</html>

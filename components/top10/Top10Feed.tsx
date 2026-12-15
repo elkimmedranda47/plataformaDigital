@@ -9,6 +9,7 @@ import {
   FaHeart,
   FaLock,
   FaPaperPlane,
+  FaPen,
   FaRegHeart,
   FaRegStar,
   FaSpinner,
@@ -16,6 +17,8 @@ import {
   FaTrophy,
 } from "react-icons/fa6";
 import { useAuth } from "@/components/auth/AuthProvider";
+import ProjectFormModal from "@/components/publication/ProjectFormModal";
+import Modal from "@/components/ui/Modal";
 import type { ComentarioPublico, ProyectoFeed } from "@/lib/types";
 
 async function leerRespuesta<T>(respuesta: Response): Promise<T> {
@@ -32,6 +35,8 @@ export default function Top10Feed() {
   const [comentariosAbiertos, setComentariosAbiertos] = useState<string | null>(null);
   const [textoComentario, setTextoComentario] = useState<Record<string, string>>({});
   const [accion, setAccion] = useState<string | null>(null);
+  const [imagenAmpliada, setImagenAmpliada] = useState<{ url: string; titulo: string } | null>(null);
+  const [proyectoEditando, setProyectoEditando] = useState<ProyectoFeed | null>(null);
 
   const cargar = useCallback(async () => {
     setCargando(true);
@@ -50,6 +55,14 @@ export default function Top10Feed() {
   useEffect(() => {
     void cargar();
   }, [cargar, user?.id]);
+
+  const cerrarImagen = useCallback(() => setImagenAmpliada(null), []);
+  const cerrarEdicion = useCallback(() => setProyectoEditando(null), []);
+
+  const guardarEdicion = useCallback(async () => {
+    setProyectoEditando(null);
+    await cargar();
+  }, [cargar]);
 
   function actualizar(id: string, cambios: Partial<ProyectoFeed>) {
     setProyectos((prev) => prev.map((proyecto) => (proyecto.id === id ? { ...proyecto, ...cambios } : proyecto)));
@@ -167,14 +180,25 @@ export default function Top10Feed() {
             >
               <div className="h-36 bg-gradient-to-br from-[#e5e5e5] to-white relative overflow-hidden border-b border-[#d6d6d6]">
                 {proyecto.imagenUrl ? (
-                  <Image
-                    src={proyecto.imagenUrl}
-                    alt={proyecto.titulo}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                    unoptimized
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setImagenAmpliada({ url: proyecto.imagenUrl ?? "", titulo: proyecto.titulo })}
+                    aria-label={`Ver imagen completa de ${proyecto.titulo}`}
+                    className="absolute inset-0 w-full h-full cursor-zoom-in"
+                  >
+                    <Image
+                      src={proyecto.imagenUrl}
+                      alt={proyecto.titulo}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                      style={{ objectPosition: proyecto.imagenPosicion }}
+                      unoptimized
+                    />
+                    <span className="absolute bottom-3 right-3 bg-black/75 text-white px-2 py-1 text-[10px]">
+                      Ampliar imagen
+                    </span>
+                  </button>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
                     <span className="font-display text-5xl text-[#757575]">#{indice + 1}</span>
@@ -186,9 +210,20 @@ export default function Top10Feed() {
               </div>
 
               <div className="p-5 flex-1 flex flex-col gap-3">
-                <div>
-                  <h2 className="text-base font-bold text-[#1a1a1a]">{proyecto.titulo}</h2>
-                  <p className="text-[11px] text-[#757575] mt-1">por {proyecto.autor}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-bold text-[#1a1a1a]">{proyecto.titulo}</h2>
+                    <p className="text-[11px] text-[#757575] mt-1">por {proyecto.autor}</p>
+                  </div>
+                  {proyecto.puedeEditar && (
+                    <button
+                      type="button"
+                      onClick={() => setProyectoEditando(proyecto)}
+                      className="flex items-center gap-1.5 text-[11px] font-bold text-[#057dbc] border border-[#057dbc] px-3 py-1.5 hover:bg-[#057dbc] hover:text-white transition"
+                    >
+                      <FaPen /> Editar
+                    </button>
+                  )}
                 </div>
                 <p className="text-xs text-[#757575] leading-relaxed">{proyecto.descripcion}</p>
 
@@ -300,6 +335,32 @@ export default function Top10Feed() {
           ))}
         </div>
       )}
+
+      <Modal
+        open={Boolean(imagenAmpliada)}
+        onClose={cerrarImagen}
+        title={imagenAmpliada?.titulo ?? "Imagen del proyecto"}
+        className="max-w-6xl"
+      >
+        {imagenAmpliada && (
+          <div className="relative h-[70vh] bg-black">
+            <Image
+              src={imagenAmpliada.url}
+              alt={imagenAmpliada.titulo}
+              fill
+              sizes="90vw"
+              className="object-contain"
+              unoptimized
+            />
+          </div>
+        )}
+      </Modal>
+
+      <ProjectFormModal
+        proyecto={proyectoEditando}
+        onClose={cerrarEdicion}
+        onGuardado={guardarEdicion}
+      />
     </section>
   );
 }

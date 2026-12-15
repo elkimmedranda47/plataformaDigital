@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Informe — Edición Top 10 y punto focal | Valmar Editorial</title>
+<style>
+  :root {
+    --black: #000;
+    --ink: #1a1a1a;
+    --muted: #757575;
+    --blue: #057dbc;
+    --line: #d6d6d6;
+    --paper: #fff;
+    --soft: #f5f5f5;
+    --gold: #8a5a00;
+    --red: #b91c1c;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; }
+  header.masthead { background: var(--black); color: #fff; padding: 28px 0 24px; margin-bottom: 28px; }
+  header.masthead .wrap { padding-bottom: 0; }
+  .kicker { color: #9a9a9a; font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 3px solid var(--black); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 9px 0; }
+  .lead { color: #d6d6d6; max-width: 820px; font-size: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .meta span { border: 1px solid #444; color: #ddd; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; padding: 4px 9px; }
+  nav.toc { border: 2px solid var(--black); padding: 16px 18px; margin-bottom: 20px; background: var(--soft); }
+  nav.toc strong { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+  nav.toc a { color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-block; margin: 3px 14px 3px 0; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { border: 1px solid var(--line); border-top: 5px solid var(--black); padding: 22px 24px; margin-bottom: 18px; background: var(--paper); }
+  section:target { border-color: var(--blue); border-top-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-top: 1px solid var(--line); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: var(--soft); border: 1px solid var(--line); padding: 1px 5px; word-break: break-word; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; overflow-x: auto; font-size: 11px; line-height: 1.55; }
+  pre code { background: none; border: 0; padding: 0; }
+  .ok, .warn, .danger, .info { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid; white-space: nowrap; }
+  .ok { color: var(--green); border-color: #86efac; background: #f0fdf4; }
+  .warn { color: var(--gold); border-color: #fcd34d; background: #fffbeb; }
+  .danger { color: var(--red); border-color: #fca5a5; background: #fef2f2; }
+  .info { color: var(--blue); border-color: #7dd3fc; background: #f0f9ff; }
+  .note { border-left: 4px solid var(--blue); background: #f0f9ff; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .caution { border-left: 4px solid var(--gold); background: #fffbeb; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .success { border-left: 4px solid var(--green); background: #f0fdf4; padding: 10px 14px; font-size: 12px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); padding: 14px; }
+  .card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 12px; }
+  footer { border-top: 3px solid var(--black); margin-top: 32px; padding-top: 14px; color: var(--muted); font-size: 11px; text-align: center; }
+  @media (max-width: 760px) {
+    h1 { font-size: 28px; }
+    .wrap { padding: 0 14px 48px; }
+    section { padding: 18px 14px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { font-size: 10px; }
+    header.masthead { background: #fff; color: #000; border-bottom: 3px solid #000; }
+    .kicker, .lead, footer { color: #444; }
+    section, nav.toc { border-color: #999; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Valmar Editorial · Informe técnico</div>
+    <h1>Edición del Top 10 y punto focal de portada</h1>
+    <p class="lead">Cambios aplicados para ampliar imágenes, editar proyectos desde el mismo formulario de publicación y escoger qué segmento de la portada se muestra en cada tarjeta.</p>
+    <div class="meta">
+      <span>15 dic 2026</span>
+      <span>Local · Next.js 14</span>
+      <span>Ruta: /top10</span>
+      <span>Sin secretos impresos</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <a href="#resumen">Resumen</a>
+    <a href="#decisiones">Decisiones</a>
+    <a href="#rutas">Rutas</a>
+    <a href="#archivos">Archivos</a>
+    <a href="#flujo">Flujo de usuario</a>
+    <a href="#validacion">Validación</a>
+    <a href="#pendientes">Pendientes</a>
+  </nav>
+
+  <section id="resumen">
+    <h2>Resumen</h2>
+    <p>El Top 10 ya permite abrir la portada en un lightbox, conservar la imagen completa sin recorte y editar los datos públicos del proyecto desde una ventana modal. El formulario de publicación y el de edición comparten la misma implementación, de modo que ambos aplican el mismo punto focal.</p>
+    <p class="note">Si la base aún no tiene <code>imagen_posicion</code>, el GET detecta ese error, reintenta sin la columna y muestra los proyectos con el enfoque central. Publicar y editar siguen exigiendo la migración.</p>
+    <div class="grid">
+      <div class="card"><strong>Imagen</strong><p>Click en la portada abre una vista amplia con <code>object-contain</code>.</p></div>
+      <div class="card"><strong>Edición</strong><p>Solo dueño o administrador. No hay botón de eliminar.</p></div>
+      <div class="card"><strong>Punto focal</strong><p>Se guarda como <code>x% y%</code> y se aplica con <code>object-position</code>.</p></div>
+      <div class="card"><strong>Datos protegidos</strong><p>Nivel de inglés, puntaje y consentimiento no se modifican al editar.</p></div>
+    </div>
+  </section>
+
+  <section id="decisiones">
+    <h2>Decisiones confirmadas</h2>
+    <table>
+      <thead><tr><th>Decisión</th><th>Implementación</th></tr></thead>
+      <tbody>
+        <tr><td>Ver imagen completa</td><td>Lightbox modal desde la tarjeta del Top 10; la miniatura mantiene el recorte elegido.</td></tr>
+        <tr><td>Editar desde el Top 10</td><td>Botón “Editar” visible solo cuando <code>puedeEditar</code> es verdadero.</td></tr>
+        <tr><td>Misma ventana de publicar</td><td>Se extrajo <code>ProjectForm</code> y se reutiliza en <code>/publicar</code> y en edición.</td></tr>
+        <tr><td>Escoger segmento</td><td>Selector visual con clic sobre la vista previa y nueve posiciones rápidas.</td></tr>
+        <tr><td>Permisos</td><td>El servidor compara <code>owner_id</code> con el usuario actual o exige rol <code>admin</code>.</td></tr>
+        <tr><td>Sin borrado</td><td>No se añadió <code>DELETE</code> ni botón de eliminar.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="rutas">
+    <h2>Rutas y responsabilidades</h2>
+    <table>
+      <thead><tr><th>Ruta</th><th>Método</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>/top10</code></td><td>GET</td><td>Muestra el ranking, lightbox, calificaciones, comentarios y botón de edición condicional.</td></tr>
+        <tr><td><code>/publicar</code></td><td>GET</td><td>Usa el formulario compartido para crear proyecto, diagnóstico y consentimiento.</td></tr>
+        <tr><td><code>/api/proyectos</code></td><td>GET</td><td>Devuelve proyectos con <code>ownerId</code>, <code>imagenPosicion</code> y <code>puedeEditar</code>.</td></tr>
+        <tr><td><code>/api/proyectos</code></td><td>POST</td><td>Crea el proyecto, sube la portada y guarda el punto focal.</td></tr>
+        <tr><td><code>/api/proyectos/[id]</code></td><td>PATCH</td><td>Edita título, descripción, GitHub, tecnologías, portada opcional y punto focal.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">El <code>PATCH</code> rechaza IDs que no sean UUID, imágenes fuera de PNG/JPEG/WEBP y archivos mayores a 10 MB. Si no hay imagen nueva, conserva la URL anterior.</p>
+  </section>
+
+  <section id="archivos">
+    <h2>Archivos creados o modificados</h2>
+    <table>
+      <thead><tr><th>Archivo</th><th>Estado</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td><code>supabase/migrations/0003_proyectos_imagen_posicion.sql</code></td><td><span class="info">Creado</span></td><td>Agrega <code>imagen_posicion</code> con valor por defecto <code>50% 50%</code> y formato validado.</td></tr>
+        <tr><td><code>supabase/setup-completo.sql</code></td><td><span class="info">Modificado</span></td><td>Mantiene actualizado el snapshot de esquema, vistas y agregaciones.</td></tr>
+        <tr><td><code>lib/proyectos.ts</code></td><td><span class="info">Creado</span></td><td>Centraliza tipos, normalización y validación de datos del formulario.</td></tr>
+        <tr><td><code>lib/types.ts</code></td><td><span class="info">Modificado</span></td><td>Extiende <code>ProyectoFeed</code> con posición de imagen, dueño y permiso de edición.</td></tr>
+        <tr><td><code>app/api/proyectos/route.ts</code></td><td><span class="info">Modificado</span></td><td>Expone los nuevos campos en GET y persiste el punto focal en POST.</td></tr>
+        <tr><td><code>app/api/proyectos/[id]/route.ts</code></td><td><span class="info">Creado</span></td><td>Implementa edición segura por dueño/admin sin alterar diagnóstico ni consentimiento.</td></tr>
+        <tr><td><code>components/ui/Modal.tsx</code></td><td><span class="info">Creado</span></td><td>Diálogo reutilizable con cierre por fondo y tecla Escape.</td></tr>
+        <tr><td><code>components/publication/ImagePositionPicker.tsx</code></td><td><span class="info">Creado</span></td><td>Permite escoger el punto focal con clic o presets y muestra marcador.</td></tr>
+        <tr><td><code>components/publication/ProjectForm.tsx</code></td><td><span class="info">Creado</span></td><td>Formulario compartido entre creación y edición.</td></tr>
+        <tr><td><code>components/publication/ProjectFormModal.tsx</code></td><td><span class="info">Creado</span></td><td>Envuelve el formulario de edición dentro del modal.</td></tr>
+        <tr><td><code>components/publication/PublicationForm.tsx</code></td><td><span class="info">Modificado</span></td><td>Delegó su formulario a <code>ProjectForm</code> y conservó gateos de sesión y éxito.</td></tr>
+        <tr><td><code>components/top10/Top10Feed.tsx</code></td><td><span class="info">Modificado</span></td><td>Agrega lightbox, recorte por punto focal y botón de edición.</td></tr>
+        <tr><td><code>tsconfig.json</code></td><td><span class="info">Modificado</span></td><td>Excluye <code>mcp</code> del chequeo de Next porque esos servicios tienen tsconfig propio.</td></tr>
+        <tr><td><code>informe-top10-edicion-imagen.html</code></td><td><span class="info">Creado</span></td><td>Documenta este cambio.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="flujo">
+    <h2>Flujo de usuario</h2>
+    <table>
+      <thead><tr><th>Acción</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Click en una portada del Top 10</td><td>Se abre el lightbox con la imagen completa, sin recorte.</td></tr>
+        <tr><td>Click en “Editar”</td><td>Se abre la misma ventana de publicar con datos precargados y opción de reemplazar imagen.</td></tr>
+        <tr><td>Click en la vista previa</td><td>El marcador se mueve al punto elegido; el valor queda como <code>x% y%</code>.</td></tr>
+        <tr><td>Guardar cambios</td><td>El <code>PATCH</code> valida permisos, actualiza la ficha y recarga el ranking.</td></tr>
+        <tr><td>Publicar una ficha nueva</td><td>El <code>POST</code> crea diagnóstico, proyecto y consentimiento con el mismo punto focal.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="validacion">
+    <h2>Validación</h2>
+    <pre><code>npm run lint
+✔ No ESLint warnings or errors
+
+npx tsc --noEmit
+(sin salida)
+
+NEXT_FONT_GOOGLE_MOCKED_RESPONSES=/tmp/opencode/font-mocks.js npm run build
+✓ Compiled successfully
+✓ Generating static pages (14/14)
+✓ /top10 y /publicar incluidos en el build</code></pre>
+    <p><code>GET /api/proyectos</code> responde <code>HTTP 200</code> con los 2 proyectos publicados y un aviso de migración pendiente.</p>
+    <div class="success">El build se ejecutó en una copia aislada para no interferir con el servidor de desarrollo activo.</div>
+    <p>Durante el build apareció un error preexistente en <code>mcp/curation/src/index.ts</code> por tipos de Express ausentes. Se resolvió excluyendo <code>mcp</code> del <code>tsconfig</code> raíz, ya que esos servicios tienen <code>mcp/*/tsconfig.json</code> propio.</p>
+  </section>
+
+  <section id="pendientes">
+    <h2>Pendiente para probar en Supabase</h2>
+    <div class="caution">Supabase ya responde y los proyectos están en la base, pero falta la columna <code>imagen_posicion</code>. El fallback permite verlos; la migración es necesaria para guardar el punto focal y quitar el aviso.</div>
+    <table>
+      <thead><tr><th>Paso</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Aplicar <code>supabase/migrations/0003_proyectos_imagen_posicion.sql</code> en el SQL Editor de Supabase.</td></tr>
+        <tr><td>2</td><td>Recargar <code>http://localhost:3000/top10</code> y confirmar que desaparece el aviso de migración.</td></tr>
+        <tr><td>3</td><td>Probar edición con una cuenta dueña y una admin.</td></tr>
+        <tr><td>4</td><td>Confirmar que el lightbox, el recorte y el guardado persisten tras recargar.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Valmar Editorial · Informe técnico local · Sin secretos impresos</footer>
+</div>
+</body>
+</html>

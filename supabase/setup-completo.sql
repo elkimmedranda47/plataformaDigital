@@ -176,6 +176,7 @@ create table if not exists public.proyectos (
   titulo                     text not null,
   descripcion                text not null,
   imagen_url                 text,
+  imagen_posicion            text not null default '50% 50%',
   github_url                 text,
   tecnologias                text[] not null default '{}',
   consentimiento_publicacion boolean not null default false,
@@ -187,6 +188,23 @@ create table if not exists public.proyectos (
 create index if not exists proyectos_consentimiento_idx
   on public.proyectos (consentimiento_publicacion, destacado_semana);
 create index if not exists proyectos_owner_idx on public.proyectos (owner_id);
+
+alter table public.proyectos
+  add column if not exists imagen_posicion text not null default '50% 50%';
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'proyectos_imagen_posicion_formato'
+      and conrelid = 'public.proyectos'::regclass
+  ) then
+    alter table public.proyectos
+      add constraint proyectos_imagen_posicion_formato
+      check (imagen_posicion ~ '^((100)|([1-9]?[0-9]))% ((100)|([1-9]?[0-9]))%$');
+  end if;
+end $$;
 
 drop trigger if exists proyectos_touch on public.proyectos;
 create trigger proyectos_touch before update on public.proyectos
@@ -232,6 +250,7 @@ select
   p.id             as proyecto_id,
   p.titulo,
   p.imagen_url,
+  p.imagen_posicion,
   u.nombre         as autor,
   u.avatar_url,
   count(distinct l.usuario_id)                       as likes,
@@ -246,7 +265,7 @@ left join public.likes l         on l.proyecto_id = p.id and l.created_at > now(
 left join public.comentarios c   on c.proyecto_id = p.id and c.created_at > now() - interval '7 days'
 left join public.calificaciones cal on cal.proyecto_id = p.id and cal.created_at > now() - interval '7 days'
 where p.consentimiento_publicacion = true
-group by p.id, p.titulo, p.imagen_url, u.nombre, u.avatar_url
+group by p.id, p.titulo, p.imagen_url, p.imagen_posicion, u.nombre, u.avatar_url
 order by score_semanal desc, p.created_at desc
 limit 10;
 
@@ -410,6 +429,7 @@ select
   p.id as proyecto_id,
   p.titulo,
   p.imagen_url,
+  p.imagen_posicion,
   u.nombre as autor,
   u.avatar_url,
   (select count(*) from public.likes l

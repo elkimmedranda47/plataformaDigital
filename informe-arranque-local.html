@@ -101,6 +101,7 @@
 <div class="wrap">
   <nav class="toc">
     <strong>Contenido</strong>
+    <a href="#comandos">Arranque rápido en orden</a>
     <a href="#requisitos">1. Requisitos</a>
     <a href="#instalacion">2. Instalación</a>
     <a href="#terminales">3. Arranque en terminales</a>
@@ -109,6 +110,54 @@
     <a href="#incidencias">6. Incidencias comunes</a>
     <a href="#resumen">7. Resumen rápido</a>
   </nav>
+
+  <section id="comandos">
+    <h2>Arranque rápido en orden</h2>
+    <p>Ejecuta los pasos en este orden. Los pasos 1 y 2 se hacen una sola vez. Los pasos 3, 4 y 5 van en <strong>tres terminales separadas</strong> y deben quedar abiertas mientras uses la aplicación. El paso 6 se ejecuta en una terminal nueva para verificar.</p>
+    <ol class="steps">
+      <li>
+        <strong>1. Ir a la raíz del proyecto e instalar dependencias</strong>
+        <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+[ -f .env.local ] || cp .env.example .env.local
+npm install
+npm --prefix mcp/shared install
+npm --prefix mcp/curation install
+npm --prefix mcp/diagnostic install</code></pre>
+      </li>
+      <li>
+        <strong>2. Verificar que el proyecto compila y pasa lint</strong>
+        <pre><code>npm run lint &amp;&amp; npx tsc --noEmit</code></pre>
+      </li>
+      <li>
+        <strong>3. Terminal 1 — levantar MCP de curación en el puerto 3001</strong>
+        <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+set -a
+source .env.local
+set +a
+npm --prefix mcp/curation run dev</code></pre>
+      </li>
+      <li>
+        <strong>4. Terminal 2 — levantar MCP de diagnóstico en el puerto 3002</strong>
+        <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+set -a
+source .env.local
+set +a
+npm --prefix mcp/diagnostic run dev</code></pre>
+      </li>
+      <li>
+        <strong>5. Terminal 3 — levantar Next.js en el puerto 3000</strong>
+        <pre><code>cd /home/ekn47/Documents/plataformaDigital/talento-tech-valle
+npm run dev</code></pre>
+      </li>
+      <li>
+        <strong>6. Terminal nueva — verificar que los tres servicios responden</strong>
+        <pre><code>curl -fsS http://localhost:3001/healthz
+curl -fsS http://localhost:3002/healthz
+curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:3000/revista</code></pre>
+      </li>
+    </ol>
+    <div class="note"><span class="info">Resultado esperado</span> Curación: <code>{"ok":true,"server":"mcp-curacion"}</code>. Diagnóstico: <code>{"ok":true,"server":"mcp-diagnostico"}</code>. Next.js: <code>200</code>. Luego abre <code>http://localhost:3000/revista</code>.</div>
+  </section>
 
   <section id="requisitos">
     <h2>1. Requisitos</h2>

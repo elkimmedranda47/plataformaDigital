@@ -47,10 +47,13 @@ export type ProyectoFeed = {
   titulo: string;
   descripcion: string;
   imagenUrl: string | null;
+  imagenPosicion: string;
   githubUrl: string | null;
   tecnologias: string[];
   autor: string;
   avatarUrl: string | null;
+  ownerId: string;
+  puedeEditar: boolean;
   createdAt: string;
   likes: number;
   comentarios: number;

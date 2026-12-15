@@ -1,0 +1,805 @@
+https://share.google/aimode/5LMZWQbW1FygbBhY7
+
+---------------------------------------------------
+
+
+
+como consultar cuantas tablas tengo en supabase
+
+Puedes consultar cuántas tablas tienes corriendo una consulta SQL en el SQL Editor de tu proyecto de Supabase (ya que Supabase usa PostgreSQL).
+
+Contar tus tablas por SQL
+
+Abre SQL Editor en el panel de tu proyecto y ejecuta:
+sql
+SELECT count(*) AS total_tablas
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE';
+Usa el código con precaución.
+Si también quieres ver los nombres de cada tabla:
+sql
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE'
+ORDER BY table_name;
+Usa el código con precaución.
+
+Verlas desde el panel visual
+
+• Entra a tu proyecto y ve a Table Editor en el menú lateral.
+• Revisa el selector de esquemas (por defecto está en public) y mira la lista de tablas disponibles.
+• También puedes entrar a Database > Tables para revisar tu estructura, o consultar la Documentación de Supabase si necesitas detalles sobre cómo administrar tablas.
+Si me dices si solo te interesa el esquema public o si quieres incluir otros esquemas (como auth o storage), te ajusto la consulta SQL para darte el conteo exacto que buscas.
+La IA puede cometer errores, así que verifica las respuestas 
++2
+• 
+Supabase
+Tablas y datos | Documentación de Supabase
+Traducido — Las tablas son donde se almacenan los datos. Las tablas son similares a las hojas de cálculo de Excel. Contienen columnas y filas.
+• 
+Reddit·r/Supabase
+¿Dónde están ubicados los esquemas de las tablas en la ...
+1/04/2023 — Sin importar si es local o alojado, tus tablas normalmente estarán en `Bases de datos > postgres > Esquemas > public > Tablas`. Po...
+Mostrar todo
+        
+       
+quiero descargar su esquema de tablas con sus relaciones o visualizarlas
+
+Puedes visualizar tus tablas con sus relaciones directamente desde el Schema Visualizer de Supabase o descargar la estructura completa en SQL usando el Supabase CLI (o desde el mismo visualizador).
+
+1. Visualizar las tablas y relaciones en Supabase
+
+• Abre el visualizador. En el menú lateral de tu proyecto, ve a Database > Schema Visualizer.
+• Explora el diagrama. Verás todas las tablas del esquema seleccionado (public por defecto), sus columnas, llaves primarias y las líneas que conectan las llaves foráneas.
+• Copia el SQL rápido. En la esquina superior derecha del visualizador, haz clic en Copy as SQL para obtener el código de creación de esas tablas sin usar la terminal.
+
+2. Descargar el archivo del esquema completo (.sql)
+
+Si necesitas un respaldo descargable con toda la estructura, índices y relaciones, usa el Supabase CLI:
+1. Instala e inicia sesión en tu terminal:bash
+supabase login
+Usa el código con precaución.
+2. Descarga solo el esquema (sin los datos de las filas):bash
+supabase db dump --db-url "tu_connection_string_de_postgres" -f esquema.sql
+Usa el código con precaución.
+(Puedes encontrar tu Connection string en Project Settings > Database).
+
+3. Herramientas externas para diagramas avanzados
+
+• Exportar como imagen o PDF. El visualizador nativo de Supabase muestra un esquema a la vez y no permite exportar el diagrama directamente como imagen. Si necesitas compartir el diagrama o ver relaciones entre distintos esquemas (como public y auth), puedes conectar tu base de datos a herramientas gratuitas como ChartDB.
+Si me indicas si buscas generar una imagen/PDF del diagrama o respaldar el archivo .sql para migrarlo, te doy los pasos exactos para ese formato.
++2
+• 
+SchemaLens
+Supabase Schema Visualizer (2026 Guide)
+26/06/2026 — Supabase Studio includes a Schema Visualizer under Database → Schema Visualizer, which draws the tables and relationships for a se...
+• 
+Reddit·r/Supabase
+Export database structure script : r/Supabase
+6/02/2025 — as a tool to extract the schema structure and you can export it in JSON/Markdown/SQL/Mermaid format. go to Database -> Database Vi...
+• 
+Supabase
+ChartDB | Works With Supabase
+reads Supabase Postgres schema to auto-generate ER diagrams with tables, columns, indexes, and relationships. sharing database ove...
+Mostrar todo
+
+entregame los select * para las tablas articulo,curacion_versiones,proyectos con su relacion tablas Me gusta,calificaiones,comentarios),disnosticos,usuarios
+
+Para obtener los registros completos junto con sus relaciones, puedes usar tanto la sintaxis de consulta relacional del cliente de Supabase (ideal para JavaScript/TypeScript) como consultas SQL con JOIN.
+(Nota: Como no tengo acceso a los nombres exactos de tus llaves foráneas, estas consultas asumen nombres estándar como articulo_id, usuario_id, etc. Ajústalos si en tu esquema se llaman distinto).
+
+Opción 1: Usando el SDK de Supabase (JavaScript / TypeScript)
+
+Supabase resuelve las relaciones automáticamente usando los nombres de las tablas conectadas por llaves foráneas dentro de .select().
+
+1. articulo con me_gusta, calificaciones y comentarios
+
+javascript
+const { data, error } = await supabase
+  .from('articulo')
+  .select(`
+    *,
+    me_gusta (*),
+    calificaciones (*),
+    comentarios (*)
+  `);
+Usa el código con precaución.
+
+2. curacion_versiones, proyectos, diagnosticos y usuarios
+
+Si son consultas independientes:
+javascript
+// Curación versiones (si tiene relación con articulo o usuarios, agrégalos dentro del select)
+const { data: versiones } = await supabase
+  .from('curacion_versiones')
+  .select('*');
+
+// Proyectos (incluyendo datos del usuario creador si están relacionados)
+const { data: proyectos } = await supabase
+  .from('proyectos')
+  .select('*, usuarios(*)');
+
+// Diagnósticos
+const { data: diagnosticos } = await supabase
+  .from('diagnosticos') // verifica si en tu BD está escrito como 'disnosticos'
+  .select('*');
+
+// Usuarios
+const { data: usuarios } = await supabase
+  .from('usuarios')
+  .select('*');
+Usa el código con precaución.
+
+Opción 2: Usando SQL puro (en el SQL Editor de Supabase)
+
+Si prefieres ejecutarlo directamente en PostgreSQL para ver o exportar los datos cruzados:
+
+1. articulo y sus interacciones
+
+Usamos LEFT JOIN para que te traiga todos los artículos, incluso si aún no tienen likes, calificaciones o comentarios.
+sql
+SELECT 
+  a.*,
+  mg.*,
+  cal.*,
+  com.*
+FROM articulo a
+LEFT JOIN me_gusta mg ON mg.articulo_id = a.id
+LEFT JOIN calificaciones cal ON cal.articulo_id = a.id
+LEFT JOIN comentarios com ON com.articulo_id = a.id;
+Usa el código con precaución.
+
+2. curacion_versiones, proyectos, diagnosticos y usuarios
+
+sql
+-- Curación versiones
+SELECT * FROM curacion_versiones;
+
+-- Proyectos con su usuario relacionado
+SELECT p.*, u.*
+FROM proyectos p
+LEFT JOIN usuarios u ON p.usuario_id = u.id;
+
+-- Diagnósticos (ajusta el nombre si la tabla se llama 'disnosticos')
+SELECT * FROM diagnosticos;
+
+-- Usuarios
+SELECT * FROM usuarios;
+Usa el código con precaución.
+
+Consejos para evitar errores comunes:
+
+• Mayúsculas y espacios (Me gusta): En PostgreSQL, si creaste la tabla con mayúsculas o espacios ("Me gusta"), debes encerrarla entre comillas dobles en SQL ("Me gusta") y escribirla exactamente igual en el SDK de Supabase.
+• Duplicación de filas en SQL: Al hacer varios LEFT JOIN seguidos sobre articulo, si un artículo tiene 3 comentarios y 2 likes, SQL repetirá la fila del artículo 6 veces. Si quieres evitar esto en SQL, es mejor usar json_agg() o hacer el select desde el SDK de Supabase, que los agrupa automáticamente en arrays limpios.
+Si me compartes el código SQL de creación de esas tablas (o los nombres exactos de las columnas de llave foránea), te entrego las consultas exactas listas para copiar y pegar sin errores de nombres.
+
+Error: upstream connect error or disconnect/reset before headers. reset reason: connection timeout {const { data, error } = await supabase
+  .from('articulo')
+  .select(`
+    *,
+    me_gusta (*),
+    calificaciones (*),
+    comentarios (*)
+  `);}
+
+El error upstream connect error or disconnect/reset before headers. reset reason: connection timeout indica que la consulta tardó demasiado tiempo en procesarse y el servidor de Supabase (Envoy/PostgREST) cortó la conexión antes de poder responder.
+Esto ocurre por una combinación de factores:
+1. Exceso de datos (*): Estás trayendo todas las columnas de todos los artículos, más todos sus likes, calificaciones y comentarios sin límite de filas.
+2. Falta de índices en las llaves foráneas: PostgreSQL crea índices automáticamente para las llaves primarias (id), pero no para las llaves foráneas (articulo_id). Sin índices, la base de datos escanea las tablas completas por cada artículo.
+3. Proyecto pausado: Si estás en el plan gratuito de Supabase y no usaste el proyecto en los últimos días, la base de datos se pausa y la primera petición tarda en "despertar", provocando el timeout.
+
+Cómo solucionarlo
+
+
+1. Limita los resultados y pide solo las columnas necesarias
+
+Evita usar * en consultas anidadas grandes y agrega .limit() para paginar:
+javascript
+const { data, error } = await supabase
+  .from('articulo')
+  .select(`
+    id,
+    titulo,
+    created_at,
+    me_gusta (id, usuario_id),
+    calificaciones (id, puntuacion),
+    comentarios (id, texto, created_at)
+  `)
+  .limit(20); // Trae solo los primeros 20 artículos
+Usa el código con precaución.
+
+2. Crea índices en las llaves foráneas (Muy recomendado)
+
+Ejecuta esto en el SQL Editor de Supabase para acelerar drásticamente las relaciones (cambia articulo_id si tu columna se llama distinto):
+sql
+CREATE INDEX IF NOT EXISTS idx_me_gusta_articulo_id ON me_gusta(articulo_id);
+CREATE INDEX IF NOT EXISTS idx_calificaciones_articulo_id ON calificaciones(articulo_id);
+CREATE INDEX IF NOT EXISTS idx_comentarios_articulo_id ON comentarios(articulo_id);
+Usa el código con precaución.
+
+3. Verifica el estado de tu proyecto
+
+• Entra al panel de Supabase y asegúrate de que el proyecto diga Active (y no Paused o Restoring).
+• Si necesitas solo la cantidad de likes o comentarios en lugar de descargar todos los registros completos, usa count:
+javascript
+const { data, error } = await supabase
+  .from('articulo')
+  .select(`
+    id,
+    titulo,
+    me_gusta(count),
+    comentarios(count)
+  `)
+  .limit(20);
+Usa el código con precaución.
+Si me dices aproximadamente cuántos registros tienes en esas tablas o si solo necesitas el conteo de likes/comentarios en lugar de todo su contenido, ajustamos la consulta para que cargue en milisegundos.
+
+Failed to run sql query: ERROR:  42601: syntax error at or near "const"
+LINE 1: const { data, error } = await supabase
+
+Estás intentando ejecutar código JavaScript (const { data, error } = await supabase...) dentro del SQL Editor de Supabase, el cual solo entiende lenguaje SQL.
+
+Qué debes ejecutar según dónde estés trabajando
+
+
+Si estás en el SQL Editor de Supabase (Panel web)
+
+Borra el código de JavaScript y pega únicamente esta consulta SQL (con LIMIT para que no te dé timeout):
+sql
+SELECT 
+  a.*,
+  mg.*,
+  cal.*,
+  com.*
+FROM articulo a
+LEFT JOIN me_gusta mg ON mg.articulo_id = a.id
+LEFT JOIN calificaciones cal ON cal.articulo_id = a.id
+LEFT JOIN comentarios com ON com.articulo_id = a.id
+LIMIT 50;
+Usa el código con precaución.
+
+Si estás programando tu aplicación (Frontend o Backend en JS/TS)
+
+Usa el bloque de const { data, error }... en tu editor de código (como VS Code), no en el panel de Supabase:
+javascript
+const { data, error } = await supabase
+  .from('articulo')
+  .select(`
+    *,
+    me_gusta (*),
+    calificaciones (*),
+    comentarios (*)
+  `)
+  .limit(50);
+Usa el código con precaución.
+
+¿Por qué te dio el error anterior de timeout?
+
+Si al pegar el const { data... en el SQL Editor te salió antes el error de connection timeout, probablemente fue porque tu proyecto de Supabase estaba recién despertando o tenía una caída temporal de conexión en ese instante. Al ejecutar el SQL limpio de arriba ahora debería responderte de inmediato.
+Si al correr el código SQL te aparece algún error indicando que una tabla o columna no existe, pégame aquí el mensaje de error exacto y te corrijo los nombres.
+
+tablas {## Table `usuarios`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `nombre` | `text` |  |
+| `avatar_url` | `text` |  Nullable |
+| `rol` | `user_role` |  |
+| `bio` | `text` |  Nullable |
+| `programa` | `text` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `articulos`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `editor_id` | `uuid` |  |
+| `titulo` | `text` |  |
+| `slug` | `text` |  Unique |
+| `resumen` | `text` |  Nullable |
+| `contenido_md` | `text` |  Nullable |
+| `imagen_portada_url` | `text` |  Nullable |
+| `archivo_storage_path` | `text` |  Nullable |
+| `imagenes_storage_paths` | `_text` |  |
+| `estado` | `articulo_estado` |  |
+| `version_activa_id` | `uuid` |  Nullable |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+| `published_at` | `timestamptz` |  Nullable |
+
+## Table `curacion_versiones`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `articulo_id` | `uuid` |  |
+| `numero` | `int4` |  |
+| `titulo_curado` | `text` |  |
+| `contenido_curado_md` | `text` |  |
+| `resumen` | `text` |  |
+| `tags` | `_text` |  |
+| `imagen_portada_sugerida` | `text` |  Nullable |
+| `confianza` | `numeric` |  Nullable |
+| `modelo` | `text` |  |
+| `prompt_version` | `text` |  |
+| `tokens_usados` | `int4` |  |
+| `creado_por` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `diagnosticos`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `usuario_id` | `uuid` |  Nullable |
+| `github_url` | `text` |  |
+| `descripcion` | `text` |  |
+| `screenshot_url` | `text` |  Nullable |
+| `stack` | `_text` |  |
+| `nivel_ingles` | `text` |  Nullable |
+| `puntaje_empleabilidad` | `int4` |  |
+| `nivel` | `nivel_empleabilidad` |  |
+| `reporte` | `jsonb` |  |
+| `tecnologias_foco` | `_text` |  |
+| `red_flags` | `_text` |  |
+| `modelo` | `text` |  |
+| `prompt_version` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `proyectos`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `owner_id` | `uuid` |  |
+| `diagnostico_id` | `uuid` |  Nullable |
+| `titulo` | `text` |  |
+| `descripcion` | `text` |  |
+| `imagen_url` | `text` |  Nullable |
+| `github_url` | `text` |  Nullable |
+| `tecnologias` | `_text` |  |
+| `consentimiento_publicacion` | `bool` |  |
+| `destacado_semana` | `bool` |  |
+| `created_at` | `timestamptz` |  |
+| `updated_at` | `timestamptz` |  |
+
+## Table `comentarios`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `proyecto_id` | `uuid` |  |
+| `usuario_id` | `uuid` |  |
+| `contenido` | `text` |  |
+| `created_at` | `timestamptz` |  |
+
+## Table `likes`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `proyecto_id` | `uuid` | Primary |
+| `usuario_id` | `uuid` | Primary |
+| `created_at` | `timestamptz` |  |
+
+## Table `calificaciones`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `proyecto_id` | `uuid` | Primary |
+| `usuario_id` | `uuid` | Primary |
+| `estrellas` | `int2` |  |
+| `created_at` | `timestamptz` |  |
+
+## Custom Types / Enums
+
+### `user_role`
+
+`estudiante` | `editor` | `admin`
+
+### `articulo_estado`
+
+`borrador` | `en_curacion` | `aprobado` | `publicado`
+
+### `nivel_empleabilidad`
+
+`inicial` | `intermedio` | `avanzado`
+
+## RLS Policies
+
+### `usuarios`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `usuarios_insert_own` | INSERT | public | PERMISSIVE | — | `(id = auth.uid())` |
+| `usuarios_update_own` | UPDATE | public | PERMISSIVE | `(id = auth.uid())` | `(id = auth.uid())` |
+| `usuarios_select` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `articulos`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `articulos_delete_own` | DELETE | public | PERMISSIVE | `((editor_id = auth.uid()) OR is_admin())` | — |
+| `articulos_update_own` | UPDATE | public | PERMISSIVE | `((editor_id = auth.uid()) OR is_admin())` | — |
+| `articulos_insert_editor` | INSERT | public | PERMISSIVE | — | `((editor_id = auth.uid()) AND rol_check())` |
+| `articulos_select` | SELECT | public | PERMISSIVE | `((estado = 'publicado'::articulo_estado) OR (editor_id = auth.uid()) OR is_admin())` | — |
+
+### `curacion_versiones`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `curacion_delete_editor` | DELETE | public | PERMISSIVE | `(EXISTS ( SELECT 1    FROM articulos a   WHERE ((a.id = curacion_versiones.articulo_id) AND (a.editor_id = auth.uid()))))` | — |
+| `curacion_insert_editor` | INSERT | public | PERMISSIVE | — | `(EXISTS ( SELECT 1    FROM articulos a   WHERE ((a.id = curacion_versiones.articulo_id) AND (a.editor_id = auth.uid()))))` |
+| `curacion_select` | SELECT | public | PERMISSIVE | `(EXISTS ( SELECT 1    FROM articulos a   WHERE ((a.id = curacion_versiones.articulo_id) AND ((a.estado = 'publicado'::articulo_estado) OR (a.editor_id = auth.uid()) OR is_admin()))))` | — |
+
+### `diagnosticos`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `diagnosticos_insert_own` | INSERT | public | PERMISSIVE | — | `(usuario_id = auth.uid())` |
+| `diagnosticos_select_own` | SELECT | public | PERMISSIVE | `((usuario_id = auth.uid()) OR is_admin())` | — |
+
+### `proyectos`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `proyectos_update_own` | UPDATE | public | PERMISSIVE | `((owner_id = auth.uid()) OR is_admin())` | — |
+| `proyectos_insert_own` | INSERT | public | PERMISSIVE | — | `(owner_id = auth.uid())` |
+| `proyectos_select` | SELECT | public | PERMISSIVE | `((consentimiento_publicacion = true) OR (owner_id = auth.uid()) OR is_admin())` | — |
+
+### `comentarios`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `comentarios_delete_own` | DELETE | public | PERMISSIVE | `((usuario_id = auth.uid()) OR is_admin())` | — |
+| `comentarios_insert_own` | INSERT | public | PERMISSIVE | — | `(usuario_id = auth.uid())` |
+| `comentarios_select` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `likes`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `likes_delete_own` | DELETE | public | PERMISSIVE | `(usuario_id = auth.uid())` | — |
+| `likes_insert_own` | INSERT | public | PERMISSIVE | — | `(usuario_id = auth.uid())` |
+| `likes_select` | SELECT | public | PERMISSIVE | `true` | — |
+
+### `calificaciones`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `calificaciones_delete_own` | DELETE | public | PERMISSIVE | `(usuario_id = auth.uid())` | — |
+| `calificaciones_update_own` | UPDATE | public | PERMISSIVE | `(usuario_id = auth.uid())` | — |
+| `calificaciones_upsert_own` | INSERT | public | PERMISSIVE | — | `(usuario_id = auth.uid())` |
+| `calificaciones_select` | SELECT | public | PERMISSIVE | `true` | — |
+
+}
+
+Con el esquema real de tus tablas, hay dos puntos clave:
+1. La tabla se llama articulos (en plural) y la tabla de me gusta se llama likes.
+2. likes, calificaciones y comentarios están conectados a proyectos (proyecto_id), no a articulos. Por su parte, articulos se relaciona con usuarios (editor_id) y curacion_versiones (articulo_id).
+Aquí tienes las consultas exactas adaptadas a tus columnas reales, tanto para el SQL Editor como para tu código JavaScript/TypeScript.
+
+Opción 1: Consultas SQL (para el SQL Editor de Supabase)
+
+
+1. proyectos con likes, calificaciones, comentarios, usuarios y diagnosticos
+
+sql
+SELECT 
+  p.*,
+  u.nombre AS autor_nombre,
+  u.avatar_url AS autor_avatar,
+  d.*,
+  l.*,
+  cal.*,
+  com.*
+FROM proyectos p
+LEFT JOIN usuarios u ON p.owner_id = u.id
+LEFT JOIN diagnosticos d ON p.diagnostico_id = d.id
+LEFT JOIN likes l ON l.proyecto_id = p.id
+LEFT JOIN calificaciones cal ON cal.proyecto_id = p.id
+LEFT JOIN comentarios com ON com.proyecto_id = p.id
+LIMIT 50;
+Usa el código con precaución.
+
+2. articulos con su editor (usuarios) y sus curacion_versiones
+
+sql
+SELECT 
+  a.*,
+  u.nombre AS editor_nombre,
+  cv.*
+FROM articulos a
+LEFT JOIN usuarios u ON a.editor_id = u.id
+LEFT JOIN curacion_versiones cv ON cv.articulo_id = a.id
+LIMIT 50;
+Usa el código con precaución.
+
+3. Consultas individuales para diagnosticos y usuarios
+
+sql
+SELECT * FROM diagnosticos LIMIT 50;
+
+SELECT * FROM usuarios LIMIT 50;
+Usa el código con precaución.
+
+Opción 2: SDK de Supabase (para tu código en JavaScript / TypeScript)
+
+
+1. proyectos con todas sus relaciones
+
+javascript
+const { data: proyectos, error: errorProyectos } = await supabase
+  .from('proyectos')
+  .select(`
+    *,
+    usuarios (*),
+    diagnosticos (*),
+    likes (*),
+    calificaciones (*),
+    comentarios (
+      *,
+      usuarios (nombre, avatar_url)
+    )
+  `)
+  .limit(20);
+Usa el código con precaución.
+
+2. articulos con su editor y versiones de curación
+
+javascript
+const { data: articulos, error: errorArticulos } = await supabase
+  .from('articulos')
+  .select(`
+    *,
+    usuarios (*),
+    curacion_versiones (*)
+  `)
+  .limit(20);
+Usa el código con precaución.
+
+3. diagnosticos y usuarios
+
+javascript
+const { data: diagnosticos } = await supabase
+  .from('diagnosticos')
+  .select('*, usuarios (*)')
+  .limit(20);
+
+const { data: usuarios } = await supabase
+  .from('usuarios')
+  .select('*')
+  .limit(50);
+Usa el código con precaución.
+
+Nota importante sobre tus políticas RLS
+
+Tienes activado Row Level Security (RLS) en todas las tablas:
+• Si ejecutas el SQL en el panel web de Supabase usando el rol postgres, verás todos los registros sin restricciones.
+• Si ejecutas el SDK de JavaScript desde tu app, solo recibirás los articulos con estado = 'publicado', los proyectos con consentimiento_publicacion = true, y los diagnosticos del usuario que tenga la sesión iniciada (a menos que seas admin).
+Si necesitas que te arme una vista (VIEW) o función RPC en SQL para calcular directamente el promedio de estrellas y el conteo de likes de cada proyecto sin duplicar filas, dime y te escribo el código listo para crearla.
+
+si quisiera borrar un proyecto completo en cascada?  ejemplo{[
+  {
+    "id": null,
+    "owner_id": "5e93b370-7b26-49d8-a3d4-0f6ce45c8a59",
+    "diagnostico_id": "bc2a649e-a708-416d-9ac0-a2cc8ed64aab",
+    "titulo": "Ulferling: El legado oculto — ¡Primera demo disponible!",
+    "descripcion": "Inglaterra, siglo IX. Los daneses avanzan sobre Wessex y los reinos sajones se tambalean. En medio del caos, un joven guerrero de sangre mezclada carga con un linaje que otros preferirían enterrado.\r\n\r\nUlferling: El legado oculto mezcla viaje por un mapa abierto, vida en pueblos y salones, y combate táctico por turnos en grilla. Hoy publico la primera demo jugable.",
+    "imagen_url": "https://lnbkspkiaglfatrddkxr.supabase.co/storage/v1/object/public/portadas/5e93b370-7b26-49d8-a3d4-0f6ce45c8a59/734f1b0f-bf4e-40cc-a335-54b107f12aa4.png",
+    "github_url": "https://mickcore.itch.io/ulferling/devlog/1774698/ulferling-el-legado-oculto-primera-demo-disponible",
+    "tecnologias": [
+      "Unity 6 con URP"
+    ],
+    "consentimiento_publicacion": true,
+    "destacado_semana": false,
+    "created_at": null,
+    "updated_at": "2026-11-24 22:43:20.887646+00",
+    "autor_nombre": "ekn47",
+    "autor_avatar": null,
+    "usuario_id": null,
+    "screenshot_url": null,
+    "stack": [
+      "Unity 6 con URP"
+    ],
+    "nivel_ingles": "B1",
+    "puntaje_empleabilidad": 0,
+    "nivel": "inicial",
+    "reporte": {
+      "origen": "scoring-local",
+      "resumen": "Inglaterra, siglo IX. Los daneses avanzan sobre Wessex y los reinos sajones se tambalean. En medio del caos, un joven guerrero de sangre mezclada carga con un linaje que otros preferirían enterrado.\r\n\r\nUlferling: El legado oculto mezcla viaje por un mapa abierto, vida en pueblos y salones, y combate táctico por turnos en grilla. Hoy publico la primera demo jugable.",
+      "fortalezas": [
+        "Unity 6 con URP"
+      ],
+      "github_signals": null,
+      "recomendaciones": [
+        "Añade pruebas automáticas y documentación al repositorio."
+      ]
+    },
+    "tecnologias_foco": [
+      "Unity 6 con URP"
+    ],
+    "red_flags": [],
+    "modelo": "scoring-local",
+    "prompt_version": "v1-local",
+    "proyecto_id": null,
+    "estrellas": null,
+    "contenido": null
+  },
+  {
+    "id": null,
+    "owner_id": "5e93b370-7b26-49d8-a3d4-0f6ce45c8a59",
+    "diagnostico_id": "e56b0dd8-87cb-46ee-b5e4-16aaf8cf2ba9",
+    "titulo": "eventlib47",
+    "descripcion": "Este documento describe la versión 1.0.1. EventLib es un starter de Spring Boot orientado a sistemas distribuidos y arquitecturas impulsadas por eventos. Su objetivo es reducir el código de infraestructura que cada microservicio necesita para publicar, recibir y procesar eventos de integración de forma resiliente y ( desacoplar ) arquitecturas (monolíticas) que tengan problemas de Escalabilidad .",
+    "imagen_url": "https://lnbkspkiaglfatrddkxr.supabase.co/storage/v1/object/public/portadas/5e93b370-7b26-49d8-a3d4-0f6ce45c8a59/e7713394-4329-4650-8fd5-e5eae476c61a.jpeg",
+    "github_url": "https://github.com/eventlib47/eventlib",
+    "tecnologias": [
+      "Java 17",
+      "Spring Boot",
+      "Reactor",
+      "RabbitMQ",
+      "Redis",
+      "Jackson",
+      "Resilience4j",
+      "Micrometer"
+    ],
+    "consentimiento_publicacion": true,
+    "destacado_semana": false,
+    "created_at": null,
+    "updated_at": "2026-11-24 22:36:46.912396+00",
+    "autor_nombre": "ekn47",
+    "autor_avatar": null,
+    "usuario_id": null,
+    "screenshot_url": null,
+    "stack": [
+      "Java 17",
+      "Spring Boot",
+      "Reactor",
+      "RabbitMQ",
+      "Redis",
+      "Jackson",
+      "Resilience4j",
+      "Micrometer"
+    ],
+    "nivel_ingles": "B1",
+    "puntaje_empleabilidad": 0,
+    "nivel": "inicial",
+    "reporte": {
+      "origen": "scoring-local",
+      "resumen": "Este documento describe la versión 1.0.1. EventLib es un starter de Spring Boot orientado a sistemas distribuidos y arquitecturas impulsadas por eventos. Su objetivo es reducir el código de infraestructura que cada microservicio necesita para publicar, recibir y procesar eventos de integración de forma resiliente y ( desacoplar ) arquitecturas (monolíticas) que tengan problemas de Escalabilidad .",
+      "fortalezas": [
+        "Java 17",
+        "Spring Boot",
+        "Reactor",
+        "RabbitMQ",
+        "Redis",
+        "Jackson",
+        "Resilience4j",
+        "Micrometer"
+      ],
+      "github_signals": null,
+      "recomendaciones": [
+        "Añade pruebas automáticas y documentación al repositorio."
+      ]
+    },
+    "tecnologias_foco": [
+      "Java 17",
+      "Spring Boot",
+      "Reactor",
+      "RabbitMQ",
+      "Redis"
+    ],
+    "red_flags": [],
+    "modelo": "scoring-local",
+    "prompt_version": "v1-local",
+    "proyecto_id": null,
+    "estrellas": null,
+    "contenido": null
+  }
+]}
+
+Para borrar un proyecto completo en cascada en Supabase (eliminando sus likes, calificaciones, comentarios y opcionalmente su diagnostico e imagen en Storage), tienes dos formas: hacerlo de manera manual con una transacción SQL o configurar ON DELETE CASCADE para que sea automático en el futuro.
+(Nota: En el JSON que compartiste, el campo "id" sale null porque al hacer SELECT p.*, d.*, l.*, las columnas llamadas id de las tablas unidas sobrescribieron el id del proyecto. Sin embargo, sí tienes el diagnostico_id único de cada uno, el cual nos sirve perfectamente para ubicarlos).
+
+1. Borrado manual seguro en cascada (SQL Editor)
+
+Ejecuta este bloque en el SQL Editor de Supabase. Al estar dentro de BEGIN ... COMMIT, si algo falla, no se borra nada a medias.
+Ejemplo usando el diagnostico_id del primer proyecto (Ulferling: El legado oculto):
+sql
+BEGIN;
+
+-- 1. Guardamos los IDs en variables temporales usando el diagnostico_id
+DO $$
+DECLARE
+  v_proyecto_id uuid;
+  v_diagnostico_id uuid := 'bc2a649e-a708-416d-9ac0-a2cc8ed64aab';
+BEGIN
+  -- Buscar el ID real del proyecto
+  SELECT id INTO v_proyecto_id 
+  FROM proyectos 
+  WHERE diagnostico_id = v_diagnostico_id;
+
+  IF v_proyecto_id IS NOT NULL THEN
+    -- 2. Borrar registros hijos dependientes del proyecto
+    DELETE FROM likes WHERE proyecto_id = v_proyecto_id;
+    DELETE FROM calificaciones WHERE proyecto_id = v_proyecto_id;
+    DELETE FROM comentarios WHERE proyecto_id = v_proyecto_id;
+
+    -- 3. Borrar el proyecto
+    DELETE FROM proyectos WHERE id = v_proyecto_id;
+  END IF;
+
+  -- 4. Borrar el diagnóstico asociado (opcional; comenta esta línea si quieres conservarlo)
+  DELETE FROM diagnosticos WHERE id = v_diagnostico_id;
+END $$;
+
+COMMIT;
+Usa el código con precaución.
+(Para borrar el segundo proyecto, eventlib47, simplemente reemplaza 'bc2a649e-a708-416d-9ac0-a2cc8ed64aab' por 'e56b0dd8-87cb-46ee-b5e4-16aaf8cf2ba9').
+
+2. Configurar ON DELETE CASCADE (Para el futuro)
+
+Si quieres que al ejecutar un simple DELETE FROM proyectos WHERE id = '...' PostgreSQL borre automáticamente los likes, calificaciones y comentarios sin que tengas que hacerlo tabla por tabla:
+sql
+-- Reemplaza los nombres de las constraints si en tu BD tienen otro nombre
+ALTER TABLE likes
+  DROP CONSTRAINT IF EXISTS likes_proyecto_id_fkey,
+  ADD CONSTRAINT likes_proyecto_id_fkey
+    FOREIGN KEY (proyecto_id) REFERENCES proyectos(id) ON DELETE CASCADE;
+
+ALTER TABLE calificaciones
+  DROP CONSTRAINT IF EXISTS calificaciones_proyecto_id_fkey,
+  ADD CONSTRAINT calificaciones_proyecto_id_fkey
+    FOREIGN KEY (proyecto_id) REFERENCES proyectos(id) ON DELETE CASCADE;
+
+ALTER TABLE comentarios
+  DROP CONSTRAINT IF EXISTS comentarios_proyecto_id_fkey,
+  ADD CONSTRAINT comentarios_proyecto_id_fkey
+    FOREIGN KEY (proyecto_id) REFERENCES proyectos(id) ON DELETE CASCADE;
+Usa el código con precaución.
+(Nota: Como proyectos tiene la llave foránea diagnostico_id apuntando a diagnosticos, el ON DELETE CASCADE desde proyectos hacia likes/comentarios/calificaciones no borrará el diagnostico automáticamente; ese siempre se borra aparte como en el paso 4 del primer script).
+
+3. Limpieza de archivos y políticas RLS a tener en cuenta
+
+• Política RLS faltante en proyectos: En la estructura de políticas que compartiste antes, tienes políticas SELECT, INSERT y UPDATE para proyectos, pero no tienes política DELETE. Si intentas borrar un proyecto desde tu aplicación (frontend/SDK de JavaScript) en lugar del SQL Editor, Supabase bloqueará el borrado hasta que agregues esta política:sql
+CREATE POLICY "proyectos_delete_own" ON proyectos
+FOR DELETE TO public
+USING ((owner_id = auth.uid()) OR is_admin());
+Usa el código con precaución.
+• Imágenes en Storage: Borrar la fila en la tabla proyectos no elimina automáticamente la imagen del bucket portadas. Si quieres liberar ese espacio, debes eliminarla desde Storage > portadas o llamar a supabase.storage.from('portadas').remove(['5e93b370-7b26-49d8-a3d4-0f6ce45c8a59/734f1b0f-bf4e-40cc-a335-54b107f12aa4.png']) desde tu código.
+Si quieres que te arme una función RPC (delete_proyecto_completo) para que puedas invocar este borrado en cascada directamente desde tu aplicación JavaScript/TypeScript con una sola llamada, dime y te escribo el código SQL y JS.
+
+Supabase está pausado ahora mismo, así que no lo ejecuté. SQL (verifica primero y luego borra):                                                                                                               
+                                                                                                                                                                                                                   
+     -- 1) Verificar qué fila se va a borrar                                                                                                                                                                       
+     SELECT id, titulo, owner_id, diagnostico_id, imagen_url, created_at                                                                                                                                           
+     FROM public.proyectos                                                                                                                                                                                         
+     WHERE lower(titulo) = lower('eventlib47');                                                                                                                              ⬖ Getting started                ✕    
+                                                                                                                                                                                                                   
+     -- 2) Borrar el proyecto (likes, comentarios y calificaciones se borran en cascada)                                                                                       OpenCode includes free models       
+     DELETE FROM public.proyectos                                                                                                                                              so you can start immediately.       
+     WHERE lower(titulo) = lower('eventlib47')                                                                                                                                                                     
+     RETURNING id, titulo;                                                                                                                                                     Connect from 75+ providers to       
+                                                                                                                                                                               use other models, including         
+     Si hubiera más de un resultado con ese nombre, cámbialo por WHERE id = '<uuid>'.

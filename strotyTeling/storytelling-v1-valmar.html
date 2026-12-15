@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Storytelling V1 — Valmar Editorial</title>
+<style>
+  :root{
+    --black:#000; --ink:#1a1a1a; --muted:#6b6b6b; --blue:#057dbc; --line:#d6d6d6;
+    --paper:#fff; --soft:#f5f5f5; --red:#b91c1c; --green:#166534;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#e9e9e9;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6}
+  .deck{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(233,233,233,.96);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px}
+  .toolbar .inner{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .brand span{color:var(--blue)}
+  .nav a{color:var(--ink);text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid #bbb;padding:6px 8px;margin:2px;display:inline-block;background:#fff}
+  .nav a:hover{border-color:var(--blue);color:var(--blue)}
+  .slide{background:var(--paper);border:1px solid #cfcfcf;border-top:6px solid var(--black);min-height:640px;margin:0 0 22px;padding:42px 44px;position:relative;overflow:hidden;page-break-after:always}
+  .slide.blue-top{border-top-color:var(--blue)}
+  .slide.dark{background:var(--black);color:#fff;border-color:#222;border-top-color:var(--blue)}
+  .slide-num{position:absolute;top:16px;right:20px;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .slide.dark .slide-num{color:#888}
+  .kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+  .slide.dark .kicker{color:#7fc8ef}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:.98;margin:0 0 18px;letter-spacing:-.03em;max-width:900px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.05;margin:0 0 18px;letter-spacing:-.02em;max-width:900px}
+  h3{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--blue)}
+  .slide.dark h3{color:#7fc8ef}
+  p{margin:0 0 12px;max-width:920px}
+  .lead{font-size:20px;line-height:1.55;max-width:900px;color:#333}
+  .slide.dark .lead{color:#d7d7d7}
+  .huge{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.35;max-width:980px}
+  .grid{display:grid;gap:16px;margin-top:22px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .card{border:1px solid var(--line);padding:18px;background:#fff}
+  .card strong{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .card p{font-size:13px;margin:0;color:#333}
+  .dark .card{background:#111;border-color:#333}
+  .dark .card p{color:#d0d0d0}
+  .metric{border-top:3px solid var(--black);padding-top:12px}
+  .metric .n{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1;color:var(--blue);margin-bottom:6px}
+  .metric .l{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+  .metric p{font-size:12px;color:#555;margin:0}
+  .quote{border-left:5px solid var(--blue);padding:16px 20px;background:var(--soft);font-size:20px;line-height:1.5;font-family:Georgia,"Times New Roman",serif;margin:20px 0;max-width:980px}
+  .slide.dark .quote{background:#111;color:#f0f0f0}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border:1px solid var(--line);margin:0 6px 6px 0;background:#fff}
+  .tag.blue{border-color:#9ed0ea;color:var(--blue);background:#f2f9fd}
+  ul{margin:10px 0 0 18px;padding:0;max-width:920px}
+  li{margin:7px 0}
+  .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;margin-top:18px}
+  .mini{font-size:12px;color:var(--muted)}
+  .slide.dark .mini{color:#aaa}
+  .footer-note{position:absolute;left:44px;right:44px;bottom:18px;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+  .slide.dark .footer-note{color:#888}
+  .timeline{margin-top:22px;border-left:3px solid var(--blue);padding-left:20px}
+  .timeline .t{margin-bottom:16px}
+  .timeline .t strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .timeline .t span{font-size:13px;color:#444}
+  .photo{aspect-ratio:4/5;background:linear-gradient(180deg,#f3f3f3,#dcdcdc);border:1px solid var(--line);display:flex;align-items:end;padding:14px;position:relative;overflow:hidden}
+  .photo::before{content:"FOTO";position:absolute;top:14px;left:14px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#888}
+  .photo .cap{background:rgba(255,255,255,.94);border:1px solid var(--line);padding:10px;width:100%}
+  .photo .name{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+  .photo .role{display:block;font-size:11px;color:#555;margin-top:3px;line-height:1.4}
+  .impact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  .impact .big{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.25;padding:18px 0;border-top:2px solid var(--line)}
+  .impact .big b{color:var(--blue)}
+  .check{list-style:none;margin-left:0}
+  .check li{padding-left:22px;position:relative}
+  .check li::before{content:"■";position:absolute;left:0;color:var(--blue);font-size:10px;top:4px}
+  .pill-row{margin-top:18px}
+  @media (max-width:900px){
+    .slide{padding:28px 20px;min-height:auto}
+    h1{font-size:40px} h2{font-size:32px}
+    .g2,.g3,.g4,.g5,.cols,.impact{grid-template-columns:1fr}
+    .footer-note{position:static;margin-top:28px}
+  }
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .deck{max-width:none;padding:0}
+    .slide{margin:0;border-left:0;border-right:0;min-height:0;page-break-after:always}
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="inner">
+      <div class="brand">Valmar <span>Editorial</span> · Storytelling V1</div>
+      <div class="nav">
+        <a href="#d1">1</a><a href="#d2">2</a><a href="#d3">3</a><a href="#d4">4</a><a href="#d5">5</a>
+        <a href="#d6">6</a><a href="#d7">7</a><a href="#d8">8</a><a href="#d9">9</a><a href="#d10">10</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="deck">
+
+    <!-- DISPOSITIVA 1 -->
+    <section class="slide dark" id="d1">
+      <div class="slide-num">Dispositiva 1 / 10</div>
+      <div class="kicker">Presentación</div>
+      <h1>VALMAR<br><span style="color:#7fc8ef">EDITORIAL</span></h1>
+      <p class="lead">Una plataforma editorial y de diagnóstico que ayuda a estudiantes y recién egresados de Desarrollo de Software e Ingeniería de Sistemas del Valle del Cauca a descubrir qué les falta, mostrar lo que saben y dar su primer paso profesional.</p>
+      <div class="grid g3" style="margin-top:34px;max-width:980px;">
+        <div class="card">
+          <strong>Qué somos</strong>
+          <p>Una revista digital + diagnóstico de empleabilidad construida con tecnología web e inteligencia artificial.</p>
+        </div>
+        <div class="card">
+          <strong>Para quién</strong>
+          <p>Estudiantes próximos a graduarse y recién egresados de software/sistemas del Valle del Cauca.</p>
+        </div>
+        <div class="card">
+          <strong>Qué buscamos</strong>
+          <p>Que el talento joven no se entere tarde de lo que le falta y tenga un lugar real donde hacerse visible.</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Valmar Editorial · Talento Tech Valle</span>
+        <span>Equipo 2 · 2026</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 2 -->
+    <section class="slide" id="d2">
+      <div class="slide-num">Dispositiva 2 / 10</div>
+      <div class="kicker">Metodología usada</div>
+      <h2>Dragon Dreaming: un camino completo para transformar una realidad.</h2>
+      <p class="lead">No empezamos construyendo una app. Empezamos comprendiendo una realidad, soñando un futuro posible, planificando con criterio y actuando con lo que teníamos.</p>
+      <div class="grid g4" style="margin-top:28px;">
+        <div class="card">
+          <strong>1. Soñar</strong>
+          <p><b>Hitos 1-4.</b> Comprendimos el territorio, escuchamos actores, definimos el reto y construimos un sueño colectivo.</p>
+        </div>
+        <div class="card">
+          <strong>2. Planificar</strong>
+          <p><b>Hito 5.</b> Usamos Karabirrdt para comparar alternativas, elegir la solución y definir objetivos bola de nieve.</p>
+        </div>
+        <div class="card">
+          <strong>3. Hacer</strong>
+          <p><b>Hito 6.</b> Ajustamos el plan a la realidad, construimos el prototipo y recogimos evidencia.</p>
+        </div>
+        <div class="card">
+          <strong>4. Celebrar</strong>
+          <p><b>Hito 7.</b> Presentamos resultados, reconocimos aprendizajes y cerramos el ciclo.</p>
+        </div>
+      </div>
+      <div class="quote">“Un líder no transforma una realidad que no está dispuesto a comprender.”</div>
+      <div class="footer-note">
+        <span>Base: Hitos 1 al 7 · Dragon Dreaming</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 3 -->
+    <section class="slide" id="d3">
+      <div class="slide-num">Dispositiva 3 / 10</div>
+      <div class="kicker">El reto</div>
+      <h2>El primer empleo no se pierde por falta de talento. Se pierde en la brecha.</h2>
+      <div class="cols">
+        <div>
+          <p class="lead">En el Valle del Cauca, muchos estudiantes y recién egresados de Desarrollo de Software e Ingeniería de Sistemas terminan su carrera, pero enfrentan un mercado que pide experiencia, portafolio, herramientas actuales y adaptación a la IA.</p>
+          <div class="quote" style="font-size:18px;">
+            ¿Cómo podríamos facilitar la transición de los estudiantes próximos a graduarse y recién egresados hacia oportunidades de trabajo decente relacionadas con su formación, fortaleciendo su preparación frente a las necesidades actuales del sector tecnológico?
+          </div>
+          <p class="mini"><b>ODS conectado:</b> ODS 8 — Trabajo decente y crecimiento económico, meta 8.5 (empleo pleno y trabajo decente para jóvenes).</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <strong>Lo que ocurre</strong>
+            <p>Las ofertas junior piden experiencia que el recién egresado aún no ha podido demostrar.</p>
+          </div>
+          <div class="card">
+            <strong>Lo que cambia</strong>
+            <p>La IA y la automatización elevaron la vara: ya no basta con saber programar, hay que mostrar criterio, herramientas y proyectos.</p>
+          </div>
+          <div class="card">
+            <strong>Lo que duele</strong>
+            <p>Muchos jóvenes salen con título, pero sin portafolio visible, sin retroalimentación y sin una ruta clara para mejorar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Fuente: Hitos 1, 2 y 3 · Mapa de comprensión y liderazgo</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 4 -->
+    <section class="slide blue-top" id="d4">
+      <div class="slide-num">Dispositiva 4 / 10</div>
+      <div class="kicker">Nuestro sueño</div>
+      <h2>Un Valle donde graduarse no sea el final de la espera, sino el inicio de una oportunidad.</h2>
+      <p class="huge">Soñamos con un Valle del Cauca donde terminar la carrera en software o sistemas sea empezar a trabajar en lo que se estudió, construyendo experiencia y portafolio desde la universidad, al ritmo de la industria y la inteligencia artificial.</p>
+      <div class="grid g3" style="margin-top:28px;">
+        <div class="card">
+          <strong>Nadie se entera tarde</strong>
+          <p>Que cada estudiante sepa qué le falta antes de leer su primera oferta y no después del rechazo.</p>
+        </div>
+        <div class="card">
+          <strong>Nadie sale solo</strong>
+          <p>Que exista una comunidad visible donde proyectos, mentores, empresas y MiPyMES se encuentren con el talento joven.</p>
+        </div>
+        <div class="card">
+          <strong>Nadie se queda invisible</strong>
+          <p>Que los proyectos y emprendimientos del Valle tengan un lugar donde mostrarse, ser reconocidos y abrir puertas.</p>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="tag blue">Portafolio desde la universidad</span>
+        <span class="tag blue">Talento valluno visible</span>
+        <span class="tag blue">IA como ventaja</span>
+        <span class="tag blue">Trabajo decente</span>
+        <span class="tag blue">Emprendimiento local</span>
+      </div>
+      <div class="footer-note">
+        <span>Fuente: Hito 4 · Banco de sueños y sueño colectivo</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 5 -->
+    <section class="slide" id="d5">
+      <div class="slide-num">Dispositiva 5 / 10</div>
+      <div class="kicker">La solución estratégica</div>
+      <h2>No construimos solo una herramienta. Construimos un puente.</h2>
+      <p class="lead">De 6 alternativas, elegimos la que respondía mejor al sueño: combinar diagnóstico real + visibilidad editorial. Las demás no se descartaron; quedaron como pasos futuros.</p>
+      <div class="grid g2" style="margin-top:24px;">
+        <div class="card">
+          <strong>La decisión estratégica</strong>
+          <ul class="check">
+            <li><b>Diagnosticar</b> brechas frente a requisitos reales de ofertas junior de la región.</li>
+            <li><b>Mostrar</b> al estudiante su nivel de preparación y qué fortalecer.</li>
+            <li><b>Visibilizar</b> proyectos y emprendimientos tecnológicos en una revista digital.</li>
+            <li><b>Proteger</b> datos y publicar con autorización (Ley 1581).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Por qué esta alternativa</strong>
+          <p style="margin-bottom:10px;">Porque responde a las dos mitades del sueño:</p>
+          <p><b>Mitad 1:</b> nadie se entera tarde de lo que le faltaba.</p>
+          <p><b>Mitad 2:</b> nadie construye en silencio ni sale solo.</p>
+          <p style="margin-top:12px;" class="mini">Alternativas futuras: comunidad de práctica, formación de equipos, mentoría con egresados.</p>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-top:16px;">
+        <div class="metric">
+          <div class="n">6</div>
+          <div class="l">Alternativas evaluadas</div>
+          <p>El equipo comparó caminos antes de construir.</p>
+        </div>
+        <div class="metric">
+          <div class="n">3</div>
+          <div class="l">Objetivos bola de nieve</div>
+          <p>Diagnóstico, herramienta de preparación y visibilidad.</p>
+        </div>
+        <div class="metric">
+          <div class="n">10</div>
+          <div class="l">Tareas ejecutables</div>
+          <p>Recorte realista: de 32 tareas planeadas a 10 posibles.</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Fuente: Hito 5 · Karabirrdt</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 6 -->
+    <section class="slide dark" id="d6">
+      <div class="slide-num">Dispositiva 6 / 10</div>
+      <div class="kicker">Mostrar el producto</div>
+      <h2>Construyendo la magia: así funciona Valmar Editorial.</h2>
+      <p class="lead">El prototipo no se quedó en maqueta. Es una plataforma web funcional llamada <b>Talento Tech Valle / Valmar Editorial</b>, con tres piezas que se pueden probar.</p>
+      <div class="grid g3" style="margin-top:28px;">
+        <div class="card">
+          <strong>1. Diagnóstico de empleabilidad</strong>
+          <p>La persona ingresa formación, habilidades, nivel de inglés y GitHub/portafolio. La plataforma analiza su perfil y devuelve puntaje, fortalezas y brechas frente a lo que pide el mercado junior.</p>
+        </div>
+        <div class="card">
+          <strong>2. Revista digital curada</strong>
+          <p>Los contenidos se cargan, se curan con IA, pasan por revisión editorial y se publican en una revista de 16 páginas. La tecnología organiza; el criterio humano decide.</p>
+        </div>
+        <div class="card">
+          <strong>3. Top 10 de proyectos</strong>
+          <p>Da visibilidad a proyectos de estudiantes y egresados. Solo se publica cuando hay autorización de datos, convirtiendo el portafolio en una vitrina real.</p>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:18px;">
+        <div class="card">
+          <strong>La magia técnica</strong>
+          <p>Next.js + Supabase + MCP + IA. El sistema extrae contenido, lo cura, genera diagnóstico con señales de GitHub y demanda del Valle, y guarda evidencia del proceso.</p>
+        </div>
+        <div class="card">
+          <strong>La magia humana</strong>
+          <p>La IA no reemplaza al estudiante ni al editor: le devuelve claridad. Le dice qué mejorar, qué mostrar y cómo convertir su trabajo en una oportunidad visible.</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Producto real: diagnóstico · revista 16 páginas · Top 10</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 7 -->
+    <section class="slide" id="d7">
+      <div class="slide-num">Dispositiva 7 / 10</div>
+      <div class="kicker">Evidencias de la etapa Hacer</div>
+      <h2>Hicimos, ajustamos y aprendimos con la realidad.</h2>
+      <div class="grid g4">
+        <div class="metric">
+          <div class="n">10</div>
+          <div class="l">Ofertas junior reales</div>
+          <p>Recopiladas en Cali y el Valle para definir requisitos del mercado.</p>
+        </div>
+        <div class="metric">
+          <div class="n">5</div>
+          <div class="l">Perfiles probados</div>
+          <p>Personas ajenas al equipo usaron el diagnóstico.</p>
+        </div>
+        <div class="metric">
+          <div class="n">68</div>
+          <div class="l">Promedio / 100</div>
+          <p>Puntajes entre 44 y 86. Primera señal, no conclusión definitiva.</p>
+        </div>
+        <div class="metric">
+          <div class="n">3</div>
+          <div class="l">Proyectos en vitrina</div>
+          <p>Publicados en la primera versión de la revista con autorización.</p>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Qué construimos</h3>
+          <ul class="check">
+            <li>Formulario de diagnóstico con perfil, habilidades, inglés y portafolio/GitHub.</li>
+            <li>Resultado con puntaje, fortalezas, brechas y recomendaciones.</li>
+            <li>Revista digital funcional con contenido curado y publicado.</li>
+            <li>Top 10 con control de consentimiento de datos.</li>
+            <li>Texto de autorización de uso de datos para formulario y revista.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ajustes reales durante la ejecución</h3>
+          <div class="timeline">
+            <div class="t"><strong>32 tareas → 10 tareas</strong><span>El plan era demasiado grande para el tiempo real del equipo.</span></div>
+            <div class="t"><strong>30-50 ofertas → 10 ofertas</strong><span>Encontrar pocas vacantes junior también fue evidencia del problema.</span></div>
+            <div class="t"><strong>Alcance grande → prototipo probables</strong><span>Formulario + diagnóstico + revista con 3 proyectos + Top 10.</span></div>
+            <div class="t"><strong>Sin datos sensibles sin permiso</strong><span>No se habilitó publicación para perfiles sin autorización.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Fuente: Hito 6 y Hito 7 · Evidencias de la etapa Hacer</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 8 -->
+    <section class="slide" id="d8">
+      <div class="slide-num">Dispositiva 8 / 10</div>
+      <div class="kicker">El impacto logrado</div>
+      <h2>La realidad que empezamos a transformar.</h2>
+      <p class="lead">Valmar Editorial no promete resolver todo el empleo juvenil. Hace algo más concreto y poderoso: convierte la incertidumbre en una ruta y la invisibilidad en evidencia.</p>
+      <div class="impact">
+        <div class="big"><b>Antes:</b> un egresado enviaba hojas de vida sin saber qué le faltaba ni cómo demostrar lo que sabía.</div>
+        <div class="big"><b>Después:</b> recibe un diagnóstico, identifica brechas y entiende por dónde empezar a mejorar su perfil.</div>
+        <div class="big"><b>Antes:</b> los proyectos de estudiantes se quedaban en carpetas, repositorios sueltos o tareas de clase.</div>
+        <div class="big"><b>Después:</b> pueden publicarse en una revista digital y convertirse en portafolio visible para la región.</div>
+        <div class="big"><b>Antes:</b> la IA se veía como amenaza para quien apenas empieza.</div>
+        <div class="big"><b>Después:</b> la usamos como aliada para curar, orientar y acelerar, sin quitar el criterio humano.</div>
+        <div class="big"><b>Antes:</b> la transición universidad–empleo dependía de suerte, contactos o ensayo y error.</div>
+        <div class="big"><b>Después:</b> empieza a existir una herramienta local, pensada para el Valle, que acerca formación y mercado.</div>
+      </div>
+      <div class="quote">No le quitamos al joven la barrera de un golpe. Le damos algo que antes no tenía: claridad, visibilidad y un primer paso posible.</div>
+      <div class="footer-note">
+        <span>Impacto inicial validado con prototipo y evidencia</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 9 -->
+    <section class="slide" id="d9">
+      <div class="slide-num">Dispositiva 9 / 10</div>
+      <div class="kicker">Presentación del equipo</div>
+      <h2>El equipo detrás de Valmar.</h2>
+      <p class="lead">Un equipo de cinco estudiantes que convirtió una frustración compartida en un producto con propósito.</p>
+      <div class="grid g5" style="margin-top:24px;">
+        <div class="photo">
+          <div class="cap">
+            <span class="name">Elkim Andrés Medranda Caicedo</span>
+            <span class="role">Visión de producto y comunidad. Impulsó la revista/Top 10 y la conexión con talento y emprendimiento local.</span>
+          </div>
+        </div>
+        <div class="photo">
+          <div class="cap">
+            <span class="name">Maicol Andrés Mora Hernández</span>
+            <span class="role">Estrategia y validación. Ayudó a enfocar el alcance, entrevistar egresados y aterrizar la propuesta.</span>
+          </div>
+        </div>
+        <div class="photo">
+          <div class="cap">
+            <span class="name">Rubén Darío Torres Rosero</span>
+            <span class="role">Investigación con usuarios. Coordinó contacto con egresados y recogió barreras reales del primer empleo.</span>
+          </div>
+        </div>
+        <div class="photo">
+          <div class="cap">
+            <span class="name">José David Saza Montero</span>
+            <span class="role">Investigación de mercado. Consolidó ofertas junior reales y criterios de requisitos para el diagnóstico.</span>
+          </div>
+        </div>
+        <div class="photo">
+          <div class="cap">
+            <span class="name">Daniel Alberto Calderón Avendaño</span>
+            <span class="role">Producto y datos. Definió alcance del prototipo y la estructura de autorización de uso de datos.</span>
+          </div>
+        </div>
+      </div>
+      <p class="mini" style="margin-top:16px;">Nota: reemplazar los bloques “FOTO” por imágenes reales del equipo cuando estén disponibles. Los roles están redactados a partir de los aportes registrados en los hitos.</p>
+      <div class="footer-note">
+        <span>Equipo 2 · Valmar Editorial</span>
+        <span>5 integrantes</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVA 10 -->
+    <section class="slide dark" id="d10">
+      <div class="slide-num">Dispositiva 10 / 10</div>
+      <div class="kicker">Celebrar</div>
+      <h2>Lo que logramos nos cambió tanto como lo que construimos.</h2>
+      <div class="grid g2" style="margin-top:20px;">
+        <div class="card">
+          <strong>Qué aprendimos</strong>
+          <ul class="check">
+            <li>Planear no es lo mismo que ejecutar: un buen plan también debe caber en el tiempo real.</li>
+            <li>El problema no es solo “saber menos”; es no poder demostrar lo que ya se sabe.</li>
+            <li>Ajustar el rumbo no fue fracasar: fue tomar decisiones con evidencia.</li>
+            <li>Sin autorización y cuidado de datos, no hay confianza ni producto responsable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Qué descubrimos</strong>
+          <ul class="check">
+            <li>Hay pocas vacantes realmente junior: eso confirma la brecha que queríamos atacar.</li>
+            <li>La IA puede ser una ventaja para el joven cuando se usa con criterio y propósito.</li>
+            <li>La visibilidad importa: un proyecto publicado abre más puertas que un proyecto guardado.</li>
+            <li>El trabajo en equipo se sostiene con comunicación, acuerdos y evidencia.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">Celebrares reconocer que sí se puede: cuando una idea se conecta con una realidad, se trabaja en equipo y se ejecuta con honestidad, el sueño deja de ser discurso y se vuelve producto.</div>
+      <p style="font-size:22px;font-family:Georgia,'Times New Roman',serif;margin-top:18px;max-width:900px;">
+        <span style="color:#7fc8ef;">Valmar Editorial</span> es nuestra forma de decirle al talento del Valle: no estás solo, no llegas tarde y lo que sabes sí vale.
+      </p>
+      <div class="footer-note">
+        <span>Gracias · Preguntas y conversación</span>
+        <span>Valmar Editorial</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
